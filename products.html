@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Products | Aura Paper Fine Stationery Catalog</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Products listing page specific style */
+    .catalog-section {
+      padding: 5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .catalog-layout {
+      display: block;
+    }
+    
+    /* Product grid area */
+    .product-grid-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .catalog-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .catalog-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    
+    .catalog-sort select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      outline: none;
+      cursor: pointer;
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    
+    /* Reuse product card styles from index.html */
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(44, 34, 24, 0.08);
+      border-color: var(--accent);
+    }
+    .product-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: var(--bg-body);
+    }
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.05);
+    }
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .product-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-brand {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .product-title:hover {
+      color: var(--accent);
+    }
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: auto;
+    }
+    
+    @media (max-width: 992px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* 1. Daily Deals Section */
+    .promo-section {
+      background: var(--accent-light);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .promo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    .promo-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    .promo-content p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .promo-timer {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .timer-unit {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      text-align: center;
+      min-width: 65px;
+    }
+    .timer-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+    .timer-lbl {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+    
+    /* 2. Interactive Product Finder Quiz */
+    .quiz-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .quiz-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      margin-top: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-step {
+      display: none;
+    }
+    .quiz-step.active {
+      display: block;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .quiz-opt-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-primary);
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+    .quiz-result-box {
+      display: none;
+      margin-top: 2rem;
+      padding: 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .quiz-result-box.active {
+      display: block;
+    }
+
+    /* 3. Bespoke Engraving / Monogramming Studio */
+    .monogram-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    /* 4. Stationery Paper Guide */
+    .guide-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 2.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+    .guide-table th, .guide-table td {
+      padding: 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .guide-table th {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .guide-table tr:nth-child(even) td {
+      background: var(--bg-body);
+    }
+    
+    /* 5. Gifting and Packaging */
+    .gifting-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    /* 6. Frequently Asked Questions */
+    .faq-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+    }
+    .faq-container {
+      max-width: 900px;
+      margin: 3rem auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-body);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .faq-question {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      color: var(--text-primary);
+    }
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-answer {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      max-height: 200px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    /* Products Hero Section - Split Layout with Image */
+    .products-hero {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .products-hero-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    .products-hero-text {
+      text-align: left;
+    }
+    .products-hero-badge {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .products-hero h1 {
+      font-size: 3.2rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    .products-hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .products-hero-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+    }
+    .products-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .products-hero-image:hover img {
+      transform: scale(1.04);
+    }
+    
+    @media (max-width: 992px) {
+      .products-hero-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .products-hero-text {
+        text-align: center;
+      }
+    }
+    
+    /* Dark Mode readability overrides for accent texts */
+    body.dark-mode .timer-val {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode #quizRecommendationText {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .quiz-step h3 {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products Hero Section -->
+  <section class="products-hero">
+    <div class="products-hero-container">
+      <div class="products-hero-text">
+        <span class="products-hero-badge">Fine Stationery Catalog</span>
+        <h1>Our Curated Catalog</h1>
+        <p>Immerse yourself in our selection of premium hand-bound journals, brass sealing kits, and fine fountain pens designed for learning, planning, and sketching.</p>
+      </div>
+      <div class="products-hero-image">
+        <img src="images/products_hero_bg.png" alt="Fine Stationery Catalog Showcase">
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Catalog Section -->
+  <section class="catalog-section">
+    <div class="catalog-layout">
+
+      <!-- Products Grid Area -->
+      <main class="product-grid-container">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalogHeading" style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem;">All Products</h2>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);" id="productCount">Showing 4 of 4 products</p>
+          </div>
+          
+          <div class="catalog-sort">
+            <label for="sortSelect" style="font-size:0.9rem; color:var(--text-secondary); margin-right:0.5rem;">Sort by:</label>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Product 1 -->
+          <div class="product-card" data-category="office" data-price="45">
+            <div class="product-img-wrapper">
+              <span class="product-badge">Best Seller</span>
+              <img src="images/leather_journal.png" alt="Classic Tan Leather Journal">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Aura Signature</span>
+              <a href="#" class="product-title">Gold-Trim Classic Tan Leather Journal</a>
+              <span class="product-price">$45.00</span>
+            </div>
+          </div>
+          <!-- Product 2 -->
+          <div class="product-card" data-category="writing" data-price="120">
+            <div class="product-img-wrapper">
+              <img src="images/fountain_pen.png" alt="Black and Gold Fountain Pen">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Imperial Pens</span>
+              <a href="#" class="product-title">Luxury Black & 18K Gold Fountain Pen</a>
+              <span class="product-price">$120.00</span>
+            </div>
+          </div>
+          <!-- Product 3 -->
+          <div class="product-card" data-category="art" data-price="38">
+            <div class="product-img-wrapper">
+              <img src="images/wax_seal_kit.png" alt="Brass Wax Seal Kit">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Monarch Craft</span>
+              <a href="#" class="product-title">Artisan Brass Wax Seal Melting Kit</a>
+              <span class="product-price">$38.00</span>
+            </div>
+          </div>
+          <!-- Product 4 -->
+          <div class="product-card" data-category="writing" data-price="28">
+            <div class="product-img-wrapper">
+              <span class="product-badge">New</span>
+              <img src="images/writing_papers.png" alt="Cotton Writing Paper">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Parchement Co.</span>
+              <a href="#" class="product-title">Deckle-Edge Linen Cotton Writing Paper</a>
+              <span class="product-price">$28.00</span>
+            </div>
+          </div>
+          <!-- Product 5 -->
+          <div class="product-card" data-category="office" data-price="24">
+            <div class="product-img-wrapper">
+              <img src="images/desk_organizer.png" alt="Pastel Daily Planner Organizer">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Quill Office</span>
+              <a href="#" class="product-title">Pastel Daily Planner Organizer</a>
+              <span class="product-price">$24.00</span>
+            </div>
+          </div>
+          <!-- Product 6 -->
+          <div class="product-card" data-category="writing" data-price="35">
+            <div class="product-img-wrapper">
+              <img src="images/rose_gold_pen.png" alt="Rose Gold Pen">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Quill Writing</span>
+              <a href="#" class="product-title">Classic Rose Gold Writing Pen</a>
+              <span class="product-price">$35.00</span>
+            </div>
+          </div>
+          <!-- Product 7 -->
+          <div class="product-card" data-category="writing" data-price="22">
+            <div class="product-img-wrapper">
+              <img src="images/primary_bundle.png" alt="Primary School Pack">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Quill Study</span>
+              <a href="#" class="product-title">Primary School Student Package </a>
+              <span class="product-price">$22.00</span>
+            </div>
+          </div>
+          <!-- Product 8 -->
+          <div class="product-card" data-category="art" data-price="45">
+            <div class="product-img-wrapper">
+              <img src="images/writing_papers.png" alt="Art student package">
+            </div>
+            <div class="product-info">
+              <span class="product-brand">Quill Art</span>
+              <a href="#" class="product-title">Art Student Creative Painting Package</a>
+              <span class="product-price">$45.00</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Section 1: Limited-Time Weekly Offers -->
+  <section class="promo-section" id="weeklyOffers">
+    <div class="promo-container">
+      <div class="promo-content">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Weekly Selection</span>
+        <h2>Limited-Edition Wax Seal Kit</h2>
+        <p>Take advantage of our exclusive curation of the week. This premium set includes a monogram brass stamp, mahogany wooden furnace, and a triple-color selection of wax beads, packaged inside a gold-foil embossed box. Offer valid while stock remains.</p>
+        
+        <div class="promo-timer">
+          <div class="timer-unit"><span class="timer-val" id="daysVal">02</span><span class="timer-lbl">Days</span></div>
+          <div class="timer-unit"><span class="timer-val" id="hoursVal">14</span><span class="timer-lbl">Hours</span></div>
+          <div class="timer-unit"><span class="timer-val" id="minsVal">38</span><span class="timer-lbl">Mins</span></div>
+          <div class="timer-unit"><span class="timer-val" id="secsVal">55</span><span class="timer-lbl">Secs</span></div>
+        </div>
+        
+        <a href="#productGrid" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Claim This Deal</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/initial_seal_kit.png" alt="Limited Edition Wax Seal Kit Details" style="width: 100%; border-radius: 20px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Product Finder Quiz -->
+  <section class="quiz-section" id="productFinder">
+    <div class="quiz-container">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Interactive Helper</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--text-primary);">Find Your Perfect Companion</h2>
+      <p style="color:var(--text-secondary); max-width:600px; margin: 0 auto;">Answer two quick questions and our artisan recommendation helper will match you with the perfect fine stationery tool for your desk.</p>
+      
+      <div class="quiz-card">
+        <!-- Step 1 -->
+        <div class="quiz-step active" id="quizStep1">
+          <h3 style="font-size:1.3rem; margin-bottom:1.5rem; color:var(--text-primary);">Q1: What is the primary purpose of your stationery?</h3>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-step="1" data-value="write"><i class="fas fa-pen-nib" style="margin-right:0.4rem; color:var(--accent);"></i> Journaling & Correspondence</button>
+            <button class="quiz-opt-btn" data-step="1" data-value="art"><i class="fas fa-palette" style="margin-right:0.4rem; color:var(--accent);"></i> Sketching & Creative Arts</button>
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="quiz-step" id="quizStep2">
+          <h3 style="font-size:1.3rem; margin-bottom:1.5rem; color:var(--text-primary);">Q2: What texture profile do you prefer for your pages?</h3>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" data-step="2" data-value="smooth"><i class="fas fa-feather" style="margin-right:0.4rem; color:var(--accent);"></i> Silky Smooth & Bleed-Proof</button>
+            <button class="quiz-opt-btn" data-step="2" data-value="textured"><i class="fas fa-align-left" style="margin-right:0.4rem; color:var(--accent);"></i> Deckle-Edge Cotton Feel</button>
+          </div>
+        </div>
+        
+        <!-- Result -->
+        <div class="quiz-result-box" id="quizResultBox">
+          <h3 style="font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0.8rem;"><i class="fas fa-award" style="color:var(--accent);"></i> Your Recommended Match:</h3>
+          <p id="quizRecommendationText" style="font-size: 1.1rem; color: var(--accent); font-weight: 600; margin-bottom: 1.5rem;"></p>
+          <button class="btn btn-secondary" id="restartQuizBtn" style="padding: 0.6rem 1.5rem; border-radius: 30px;"><i class="fas fa-sync-alt"></i> Try Finder Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Bespoke Engraving & Monogramming Studio -->
+  <section class="monogram-section" id="monogramStudio">
+    <div class="promo-container">
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/monogram_emboss.png" alt="Bespoke Gold Foil Monogramming" style="width: 100%; border-radius: 20px;">
+      </div>
+      <div class="promo-content">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Personalization Studio</span>
+        <h2>Bespoke Engraving & Monogramming</h2>
+        <p>Make your writing companion truly yours or forge a memorable gift. Our studio provides professional hot-foil debossing on all leather products, as well as high-precision diamond-tip metal engraving on our fountain pens. Choose between matte gold, classic silver, or a blind deep leather stamp to emboss initials, dates, or custom family crests.</p>
+        <a href="services.html" class="btn btn-primary"><i class="fas fa-signature"></i> Customize Monograms</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Stationery Paper Weight Guide -->
+  <section class="guide-section" id="paperGuide">
+    <div class="promo-container" style="max-width: 1200px; display: block; text-align: center;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Craft Education</span>
+      <h2>A Guide to Paper Grades & Weights</h2>
+      <p style="color:var(--text-secondary); max-width:600px; margin: 0 auto 2.5rem auto;">Different ink mediums demand different paper grains. Consult our reference chart to pick the ideal sheets for your creative routine.</p>
+      
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Paper Grade</th>
+              <th>Thickness</th>
+              <th>Grain Style</th>
+              <th>Best Suited For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Linen-Cotton Mix</strong></td>
+              <td>120 GSM</td>
+              <td>Subtle woven texture</td>
+              <td>Fountain pen correspondence, wet calligraphy inks</td>
+            </tr>
+            <tr>
+              <td><strong>Deckle-Edge Cotton</strong></td>
+              <td>160 GSM</td>
+              <td>Soft, highly textured</td>
+              <td>Charcoal studies, watercolor washes, luxury invites</td>
+            </tr>
+            <tr>
+              <td><strong>Dot-Grid Journal</strong></td>
+              <td>100 GSM</td>
+              <td>Smooth, ivory pressed</td>
+              <td>Daily planning, ink liners, gel drafting pens</td>
+            </tr>
+            <tr>
+              <td><strong>Smooth Sketch Pad</strong></td>
+              <td>140 GSM</td>
+              <td>Non-absorbent grain</td>
+              <td>Graphite shading, precision sketch markers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Packaging & Gifting Presentation -->
+  <section class="gifting-section" id="giftPackaging">
+    <div class="promo-container">
+      <div class="promo-content">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Gifting Curation</span>
+        <h2>Luxury Gift Wrapping & Packaging</h2>
+        <p>Unboxing should feel like opening a historical envelope. All gift-wrapped orders are delicately layered inside protective linen tissue, placed into a heavy textured board box, and hand-bound with an organic silk ribbon. We complete each set with an authentic burgundy wax seal and a custom envelope carrying your recipient's monogram details.</p>
+        <a href="services.html" class="btn btn-primary"><i class="fas fa-gift"></i> Add Gift Wrapping</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/gift_packaging.png" alt="Luxury Stationery Gift Box Packaging Detail" style="width: 100%; border-radius: 20px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Frequently Asked Questions (Catalog) -->
+  <section class="faq-section" id="catalogFaq">
+    <div class="promo-container" style="max-width:1200px; display:block; text-align:center;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Help Center</span>
+      <h2>Stationery Catalog FAQ</h2>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto;">Common inquiries regarding fountain pen refills, customized embossing, and order deliveries.</p>
+      
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are the leather journals refillable?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Our classic monogram leather journals are designed to last a lifetime, utilizing a lay-flat binding block that can be refitted with replacement paper inserts available in our catalog.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What type of ink converter do your fountain pens use?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Every Imperial Fountain Pen is equipped with an international standard rotary ink converter, allowing you to easily use custom bottles of ink. They also fit standard ink cartridges.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How long does bespoke engraving or monogramming take?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Personalization orders are processed inside our studio within 2 business days. Shipping times remain identical to standard catalog items once debossing is verified.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you offer school district wholesale rates?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, we partner directly with school administrators, university stores, and corporate offices to offer tiered wholesale rates on bulk stationery packages. Head to our Bulk Pricing page for details.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Catalog elements
+      const productGrid = document.getElementById('productGrid');
+      const catalogSearch = document.getElementById('catalogSearch');
+      const checkboxes = document.querySelectorAll('.category-checkbox');
+      const priceCheckboxes = document.querySelectorAll('.price-checkbox');
+      const sortSelect = document.getElementById('sortSelect');
+      const productCount = document.getElementById('productCount');
+      const productCards = Array.from(document.querySelectorAll('.product-card'));
+
+      // Check URL parameters for filtering on page load
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('cat');
+      const searchParam = urlParams.get('search');
+      
+      if (catParam) {
+        checkboxes.forEach(chk => {
+          chk.checked = (chk.value === catParam);
+        });
+      }
+      if (searchParam && catalogSearch) {
+        catalogSearch.value = searchParam;
+      }
+
+      // Filter and Sort function
+      function filterAndSortProducts() {
+        const query = catalogSearch ? catalogSearch.value.toLowerCase().trim() : '';
+        const activeCategories = Array.from(checkboxes).length > 0
+          ? Array.from(checkboxes).filter(chk => chk.checked).map(chk => chk.value)
+          : [];
+        
+        const activePrices = Array.from(priceCheckboxes).length > 0
+          ? Array.from(priceCheckboxes).filter(chk => chk.checked).map(chk => chk.value)
+          : [];
+
+        let visibleCards = productCards.filter(card => {
+          const category = card.dataset.category;
+          const price = parseFloat(card.dataset.price);
+          const title = card.querySelector('.product-title').textContent.toLowerCase();
+          const brand = card.querySelector('.product-brand').textContent.toLowerCase();
+          
+          // Keyword match
+          const matchesQuery = title.includes(query) || brand.includes(query);
+          
+          // Category match
+          const matchesCategory = activeCategories.length > 0 ? activeCategories.includes(category) : true;
+          
+          // Price match
+          let matchesPrice = true;
+          if (activePrices.length > 0) {
+            matchesPrice = false;
+            if (activePrices.includes('under-50') && price < 50) matchesPrice = true;
+            if (activePrices.includes('50-100') && price >= 50 && price <= 100) matchesPrice = true;
+            if (activePrices.includes('over-100') && price > 100) matchesPrice = true;
+          }
+
+          return matchesQuery && matchesCategory && matchesPrice;
+        });
+
+        // Sorting
+        const sortValue = sortSelect.value;
+        if (sortValue === 'price-low') {
+          visibleCards.sort((a, b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
+        } else if (sortValue === 'price-high') {
+          visibleCards.sort((a, b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
+        }
+        
+        // Clear grid and append sorted/filtered cards
+        productGrid.innerHTML = '';
+        visibleCards.forEach(card => {
+          productGrid.appendChild(card);
+        });
+
+        // Update count
+        productCount.textContent = `Showing ${visibleCards.length} of ${productCards.length} products`;
+
+        // Update header heading dynamically based on selected categories
+        const headingElement = document.getElementById('catalogHeading');
+        if (headingElement) {
+          if (activeCategories.length === 1) {
+            const cat = activeCategories[0];
+            if (cat === 'writing') headingElement.textContent = 'Writing Supplies';
+            else if (cat === 'art') headingElement.textContent = 'Art Supplies';
+            else if (cat === 'office') headingElement.textContent = 'Office Supplies';
+          } else if (activeCategories.length > 1) {
+            headingElement.textContent = 'Filtered Catalog';
+          } else {
+            headingElement.textContent = 'All Products';
+          }
+        }
+      }
+
+      // Add event listeners to filter inputs
+      if (catalogSearch) {
+        catalogSearch.addEventListener('input', filterAndSortProducts);
+      }
+      checkboxes.forEach(chk => chk.addEventListener('change', filterAndSortProducts));
+      priceCheckboxes.forEach(chk => chk.addEventListener('change', filterAndSortProducts));
+      sortSelect.addEventListener('change', filterAndSortProducts);
+
+      // Initial filter run
+      filterAndSortProducts();
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'products.html' && href === 'products.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          faqItems.forEach(i => i.classList.remove('active'));
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+
+      // Product Finder Quiz
+      const quizSteps = document.querySelectorAll('.quiz-step');
+      const quizOptBtns = document.querySelectorAll('.quiz-opt-btn');
+      const quizResultBox = document.getElementById('quizResultBox');
+      const quizRecommendationText = document.getElementById('quizRecommendationText');
+      const restartQuizBtn = document.getElementById('restartQuizBtn');
+      let quizAnswers = {};
+
+      quizOptBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const step = btn.dataset.step;
+          const value = btn.dataset.value;
+          quizAnswers[step] = value;
+
+          // Transition to next step
+          const currentStepEl = document.getElementById(`quizStep${step}`);
+          currentStepEl.classList.remove('active');
+
+          const nextStep = parseInt(step) + 1;
+          const nextStepEl = document.getElementById(`quizStep${nextStep}`);
+
+          if (nextStepEl) {
+            nextStepEl.classList.add('active');
+          } else {
+            // Show result
+            quizResultBox.classList.add('active');
+            showQuizResult();
+          }
+        });
+      });
+
+      restartQuizBtn.addEventListener('click', () => {
+        quizAnswers = {};
+        quizResultBox.classList.remove('active');
+        document.getElementById('quizStep2').classList.remove('active');
+        document.getElementById('quizStep1').classList.add('active');
+      });
+
+      function showQuizResult() {
+        const purpose = quizAnswers['1'];
+        const texture = quizAnswers['2'];
+
+        let recommendation = '';
+        if (purpose === 'write' && texture === 'smooth') {
+          recommendation = 'Luxury Black & 18K Gold Fountain Pen — for smooth ink flow and elegant journal entries.';
+        } else if (purpose === 'write' && texture === 'textured') {
+          recommendation = 'Gold-Trim Classic Tan Leather Journal — featuring archival textured sheets bound in premium hide.';
+        } else if (purpose === 'art' && texture === 'smooth') {
+          recommendation = 'Artisan Brass Wax Seal Melting Kit — perfect for accenting prints, letters, and custom packaging.';
+        } else {
+          recommendation = 'Deckle-Edge Linen Cotton Writing Paper — ideal for heavy ink washes, charcoal sketching, and fine drawings.';
+        }
+
+        quizRecommendationText.textContent = recommendation;
+      }
+      
+    })();
+  </script>
+</body>
+</html>

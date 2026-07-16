@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Collections | Aura Paper Curated Stationery Lookbooks</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Collections Page specific style */
+    /* Collections Hero Section - Split Layout (Mirrored) */
+    .collections-hero {
+      background: var(--bg-surface);
+      padding: 5rem 5%;
+      border-bottom: 1px solid var(--border);
+    }
+    .collections-hero-container {
+      max-width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    .collections-hero-text {
+      text-align: left;
+    }
+    .collections-hero-badge {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .collections-hero h1 {
+      font-size: 3.2rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    .collections-hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .collections-hero-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+    }
+    .collections-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .collections-hero-image:hover img {
+      transform: scale(1.04);
+    }
+    
+    .collections-list {
+      padding: 5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+    }
+    
+    .collection-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    .collection-row.reverse > .collection-info {
+      order: 1;
+    }
+    .collection-row.reverse > .collection-image {
+      order: 2;
+    }
+    
+    .collection-image {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .collection-image img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .collection-image:hover img {
+      transform: scale(1.03);
+    }
+    
+    .collection-info h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    
+    .collection-info p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    
+    .collection-cta-btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+    }
+    
+    .collection-cta-btn:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .collection-row, .collection-row.reverse, .collections-hero-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .collection-row.reverse > .collection-image {
+        order: 1;
+      }
+      .collection-row.reverse > .collection-info {
+        order: 2;
+      }
+      .collections-hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+    
+    /* 1. Design Curation Pillars */
+    .pillars-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 3rem auto 0 auto;
+    }
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .pillar-icon {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .pillar-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .pillar-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    /* 2. Seasonal Lookbook Carousel */
+    .seasonal-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .seasonal-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .seasonal-tab-btn {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 30px;
+      padding: 0.6rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seasonal-tab-btn.active, .seasonal-tab-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .seasonal-slide {
+      display: none;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .seasonal-slide.active {
+      display: grid;
+    }
+    .seasonal-img-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .seasonal-img-wrapper img {
+      width: 100%;
+      display: block;
+    }
+    
+    /* 3. Interactive Style Matcher */
+    .matcher-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 3rem auto 0 auto;
+    }
+    .matcher-card {
+      cursor: pointer;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+    .matcher-card:hover, .matcher-card.active {
+      border-color: var(--accent);
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    .matcher-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .matcher-result {
+      max-width: 900px;
+      margin: 3rem auto 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: none;
+      text-align: center;
+    }
+    .matcher-result.active {
+      display: block;
+    }
+    
+    /* 4. Meet the Curators */
+    .curator-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .curators-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 3rem auto 0 auto;
+    }
+    .curator-card {
+      text-align: center;
+    }
+    .curator-avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem auto;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .curator-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .curator-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+    .curator-card span {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+    .curator-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-style: italic;
+    }
+    
+    /* 5. Collectors Circle Subscription */
+    .subscription-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-container {
+      max-width: 1200px;
+      margin: 3rem auto 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    
+    /* 6. Collections FAQs */
+    .collections-faq {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+    }
+    .faq-container {
+      max-width: 900px;
+      margin: 3rem auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-body);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .faq-question {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      color: var(--text-primary);
+    }
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-answer {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      max-height: 200px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    @media (max-width: 992px) {
+      .pillars-grid, .curators-list, .matcher-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .seasonal-slide, .sub-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+      }
+      .seasonal-slide > div {
+        order: 2;
+      }
+      .seasonal-slide .seasonal-img-wrapper {
+        order: 1;
+      }
+      .sub-container > div {
+        order: 2;
+      }
+      .sub-container .hero-img-wrapper {
+        order: 1;
+      }
+    }
+    
+    /* Dark Mode readability overrides for accent texts */
+    body.dark-mode .matcher-result h3 {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .matcher-result p {
+      color: var(--text-primary);
+    }
+    body.dark-mode .curator-card span {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .pillar-icon {
+      color: hsl(200, 95%, 65%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collections Hero Section -->
+  <section class="collections-hero">
+    <div class="collections-hero-container">
+      <div class="collections-hero-image">
+        <img src="images/collections_hero_bg.png" alt="Curated Supply Collections Showcase">
+      </div>
+      <div class="collections-hero-text">
+        <span class="collections-hero-badge">Organized Supplies</span>
+        <h1>Curated Supply Collections</h1>
+        <p>Discover themed bundles, art sets, and office organizers styled to simplify classroom preparation and structure your workspace.</p>
+        <a href="products.html" class="btn btn-primary" style="margin-top: 1.5rem;">Explore Catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections List Section -->
+  <section class="collections-list">
+    <!-- Row 1: School supplies -->
+    <div class="collection-row">
+      <div class="collection-image">
+        <img src="images/writing_category.png" alt="Back-to-School Classroom Collection">
+      </div>
+      <div class="collection-info">
+        <h2>Back-to-School Classroom</h2>
+        <p>A collection focused on essential student gear: durable highlighters, mechanical pencils, safety scissors, and sturdy notebook binders. Pre-sorted to meet K-12 requirements, saving parents time and stress. Designed in collaboration with local educators, each bundle includes wide-ruled composition books made from recycled fibers, a shatterproof dual-scale ruler, and non-toxic glue sticks. Perfect for starting the academic term with confidence and organization.</p>
+        <a href="products.html?cat=writing" class="collection-cta-btn">View School Collection <i class="fas fa-chevron-right"></i></a>
+      </div>
+    </div>
+
+    <!-- Row 2: Art supplies (Reversed) -->
+    <div class="collection-row reverse">
+      <div class="collection-image">
+        <img src="images/art_category.png" alt="Creative Art Studio Collection">
+      </div>
+      <div class="collection-info">
+        <h2>Creative Art & Craft Studio</h2>
+        <p>For young artists and classroom creative projects. Features rich pigment watercolor pan sets, high-grade sketching pads, dynamic detail brushes, and non-toxic finger paints designed to stimulate creativity without toxicity. Each medium is carefully sourced to ensure vivid color payoff and archival longevity, allowing students to preserve their projects for years. The set also includes an illustrative guide with basic painting tutorials and color mixing charts, making it easy for beginners and experienced creatives alike to dive straight into their work.</p>
+        <a href="products.html?cat=art" class="collection-cta-btn">View Art Collection <i class="fas fa-chevron-right"></i></a>
+      </div>
+    </div>
+
+    <!-- Row 3: Office supplies -->
+    <div class="collection-row">
+      <div class="collection-image">
+        <img src="images/office_category.png" alt="Office & Workspace Collection">
+      </div>
+      <div class="collection-info">
+        <h2>Office & Workspace Organization</h2>
+        <p>Structured accessories for college students and executive home desks. Expandable catalog file folders, high-capacity binders, pastel planners, and protective desk pads designed to declutter your mind and streamline workflow. Each accessory features a minimalist matte finish and durable hardware constructed to withstand heavy daily use. The collection also includes matching desk accessory trays, cable organizers, and magnetic document clips, providing a cohesive layout that integrates easily with any professional workspace or study room.</p>
+        <a href="products.html?cat=office" class="collection-cta-btn">View Office Collection <i class="fas fa-chevron-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  </section>
+
+  <!-- Section 1: Curation Pillars -->
+  <section class="pillars-section" id="curationPillars">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Our Standards</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Three Curation Pillars</h2>
+      <p style="color:var(--text-secondary);">Every collection we design is evaluated against three core benchmarks before being released to our collectors.</p>
+    </div>
+    
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <i class="fas fa-seedling pillar-icon"></i>
+        <h3>Sourcing Integrity</h3>
+        <p>We work exclusively with mills and tanneries that adhere to certified sustainable practices, prioritizing acid-free cotton sheets and vegetable.</p>
+      </div>
+      <div class="pillar-card">
+        <i class="fas fa-hand-holding-heart pillar-icon"></i>
+        <h3>Ergonomic Harmony</h3>
+        <p>A tool must feel natural. We test our journals for laying completely flat and our fountain pen feeds for balanced weight, grip texture, and ink capillary.</p>
+      </div>
+      <div class="pillar-card">
+        <i class="fas fa-infinity pillar-icon"></i>
+        <h3>Aesthetic Longevity</h3>
+        <p>We avoid temporary color trends, choosing HSL coordinates and classical slate, ivory, and amber shades that remain elegant for.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Seasonal Lookbook Gallery Tabs -->
+  <section class="seasonal-section" id="seasonalLookbook">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Style Showcase</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Seasonal Curations</h2>
+      <p style="color:var(--text-secondary);">Toggle through our quarterly lookbooks to explore styled workspaces and color themes tailored for each season.</p>
+    </div>
+    
+    <div class="seasonal-tabs">
+      <button class="seasonal-tab-btn active" data-target="springSlide">Spring Botanical</button>
+      <button class="seasonal-tab-btn" data-target="autumnSlide">Autumn Vintage</button>
+      <button class="seasonal-tab-btn" data-target="winterSlide">Winter Minimalist</button>
+    </div>
+    
+    <!-- Spring Slide -->
+    <div class="seasonal-slide active" id="springSlide">
+      <div class="seasonal-img-wrapper">
+        <img src="images/writing_papers.png" alt="Spring Botanical Collection Detail">
+      </div>
+      <div class="seasonal-info">
+        <span style="font-size:0.85rem; font-weight:600; color:var(--accent); text-transform:uppercase; display:block; margin-bottom:0.6rem;">Fresh & Pastel</span>
+        <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; margin-bottom:1rem; color:var(--text-primary);">Botanical Olive & Ivory</h3>
+        <p style="color:var(--text-secondary); line-height:1.6; margin-bottom:1.5rem;">Inspired by early spring herbariums. This curation pairs warm cream sketch sheets with sage envelopes, pastel highlights, and matte bronze wax seal beads. Perfect for botanical cataloging and floral journal sketch entries. Each sheet is carefully deckled by hand to ensure a soft, natural edge that showcases ink washes beautifully. The collection also includes detailed botanical plant illustration templates, helping you sketch native flora with ease and create a stunning archival collection.</p>
+        <a href="products.html" class="btn btn-primary">Explore Palette</a>
+      </div>
+    </div>
+    
+    <!-- Autumn Slide -->
+    <div class="seasonal-slide" id="autumnSlide">
+      <div class="seasonal-img-wrapper">
+        <img src="images/leather_journal.png" alt="Autumn Vintage Collection Detail">
+      </div>
+      <div class="seasonal-info">
+        <span style="font-size:0.85rem; font-weight:600; color:var(--accent); text-transform:uppercase; display:block; margin-bottom:0.6rem;">Warm & Heritage</span>
+        <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; margin-bottom:1rem; color:var(--text-primary);">Amber & Vegetable-Tanned Hide</h3>
+        <p style="color:var(--text-secondary); line-height:1.6; margin-bottom:1.5rem;">Capturing the essence of cozy libraries. Centered around deep brown tanned leather notebooks, high-sheen copper inks, and brass sealing furnaces. Highly recommended for executive diaries and late-night calligraphy. Features thick, high-grain parchment pages that absorb heavy ink feeds cleanly without bleed-through. The leather covers are treated with vegetable oils, ensuring a rich natural patina that darkens beautifully over time.</p>
+        <a href="products.html" class="btn btn-primary">Explore Palette</a>
+      </div>
+    </div>
+    
+    <!-- Winter Slide -->
+    <div class="seasonal-slide" id="winterSlide">
+      <div class="seasonal-img-wrapper">
+        <img src="images/fountain_pen.png" alt="Winter Minimalist Collection Detail">
+      </div>
+      <div class="seasonal-info">
+        <span style="font-size:0.85rem; font-weight:600; color:var(--accent); text-transform:uppercase; display:block; margin-bottom:0.6rem;">Clean & Monochromatic</span>
+        <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; margin-bottom:1rem; color:var(--text-primary);">Obsidian & Brushed Charcoal</h3>
+        <p style="color:var(--text-secondary); line-height:1.6; margin-bottom:1.5rem;">Sleek, structure-focused design for modern workspace desks. Charcoal sketch blocks, standard black lacquer fountain pens, silver-tip converters, and steel layout grids to clear visual clutter and help you focus. This palette utilizes pH-neutral, smooth-pressed ivory sheets designed specifically for technical drawing and fine line detail work. The pen's balance is optimized for long sessions of writing or architectural drafting.</p>
+        <a href="products.html" class="btn btn-primary">Explore Palette</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Style Matcher (Choose Your Aesthetic) -->
+  <section class="matcher-section" id="deskAesthetic">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Style Guide</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Discover Your Desk Aesthetic</h2>
+      <p style="color:var(--text-secondary);">Click on one of the styles below to display your curated stationery color combination and matching desk items.</p>
+    </div>
+    
+    <div class="matcher-grid">
+      <!-- Aesthetic 1 -->
+      <div class="matcher-card active" data-match="vintage">
+        <div class="matcher-circle" style="background: #8c6239;"><i class="fas fa-history"></i></div>
+        <h3 style="font-size:1.2rem; color:var(--text-primary);">Classic Heritage</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">Rich brown, brass, copper</p>
+      </div>
+      
+      <!-- Aesthetic 2 -->
+      <div class="matcher-card" data-match="minimalist">
+        <div class="matcher-circle" style="background: #2f3542;"><i class="fas fa-crop-simple"></i></div>
+        <h3 style="font-size:1.2rem; color:var(--text-primary);">Nordic Slate</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">Obsidian, cold grey, silver</p>
+      </div>
+      
+      <!-- Aesthetic 3 -->
+      <div class="matcher-card" data-match="botanical">
+        <div class="matcher-circle" style="background: #4a7c59;"><i class="fas fa-leaf"></i></div>
+        <h3 style="font-size:1.2rem; color:var(--text-primary);">Eco-Craft Study</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">Sage olive, ivory, sand</p>
+      </div>
+    </div>
+    
+    <!-- Matcher Result Boxes -->
+    <div class="matcher-result active" id="res_vintage">
+      <h3 style="font-family:'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); margin-bottom: 0.8rem;">Heritage Look Recommendation:</h3>
+      <p style="font-size:1.1rem; line-height:1.6; color:var(--text-primary); max-width:700px; margin:0 auto 1.5rem auto;">"A vintage library setting centered on deep hand-dyed brown covers. Choose our Gold-Trim Tan Leather Journal paired with the Artisan Brass Wax Seal Kit for a look that ages gracefully."</p>
+      <a href="products.html" class="btn btn-primary" style="padding:0.6rem 1.6rem; border-radius:30px;"><i class="fas fa-shopping-basket"></i> Browse Vintage Tools</a>
+    </div>
+    
+    <div class="matcher-result" id="res_minimalist">
+      <h3 style="font-family:'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); margin-bottom: 0.8rem;">Nordic Look Recommendation:</h3>
+      <p style="font-size:1.1rem; line-height:1.6; color:var(--text-primary); max-width:700px; margin:0 auto 1.5rem auto;">"A crisp office workspace focused on high-contrast black tones. Match the Luxury Black & 18K Gold Fountain Pen with dark grid pads for a sharp, zero-clutter sketching layout."</p>
+      <a href="products.html" class="btn btn-primary" style="padding:0.6rem 1.6rem; border-radius:30px;"><i class="fas fa-shopping-basket"></i> Browse Slate Tools</a>
+    </div>
+    
+    <div class="matcher-result" id="res_botanical">
+      <h3 style="font-family:'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); margin-bottom: 0.8rem;">Eco Look Recommendation:</h3>
+      <p style="font-size:1.1rem; line-height:1.6; color:var(--text-primary); max-width:700px; margin:0 auto 1.5rem auto;">"An organic and soft study layout. Combine our Deckle-Edge Linen Cotton Writing Paper with pastel desktop trays and modular binder organizers for a nature-inspired design."</p>
+      <a href="products.html" class="btn btn-primary" style="padding:0.6rem 1.6rem; border-radius:30px;"><i class="fas fa-shopping-basket"></i> Browse Botanical Tools</a>
+    </div>
+  </section>
+
+  <!-- Section 4: Meet the Curators -->
+  <section class="curator-section" id="meetCurators">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">The Minds</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Meet Our Style Curators</h2>
+      <p style="color:var(--text-secondary);">The passionate artisans who handpick every theme, dye recipe, and stationery bundle in our catalogs.</p>
+    </div>
+    
+    <div class="curators-list">
+      <!-- Curator 1 -->
+      <div class="curator-card">
+        <div class="curator-avatar">
+          <img src="images/journal_craft.png" alt="Clara Vance - Leather Curation Head">
+        </div>
+        <h3>Clara Vance</h3>
+        <span>Heritage Leather Head</span>
+        <p>"Leather is a living canvas. We select hides that record your physical travels and writing pressure in a unique, rich patina."</p>
+      </div>
+      
+      <!-- Curator 2 -->
+      <div class="curator-card">
+        <div class="curator-avatar">
+          <img src="images/leather_craft.png" alt="Julian Sterling - Master Penman & Nibsmith">
+        </div>
+        <h3>Julian Sterling</h3>
+        <span>Master Nibsmith</span>
+        <p>"Writing with a high-grade nib is like singing on paper. Every pen collection we curate is hand-tuned to achieve silent ink feed."</p>
+      </div>
+      
+      <!-- Curator 3 -->
+      <div class="curator-card">
+        <div class="curator-avatar">
+          <img src="images/about_hero_bg.png" alt="Evelyn Thorne - Eco Paper Designer">
+        </div>
+        <h3>Evelyn Thorne</h3>
+        <span>Fine Paper Designer</span>
+        <p>"The tactile feedback of cotton and linen paper tells a story. We curate fiber weights that support ink without ever bleeding through."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Collectors Circle Subscription -->
+  <section class="subscription-section" id="collectorsCircle">
+    <div class="sub-container">
+      <div class="promo-content">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Collector Membership</span>
+        <h2>Join The Collectors Circle</h2>
+        <p>Receive our quarterly box containing unreleased stationery designs, exclusive boutique ink pots, and custom layout guides. Circle members get early access to limited collections and personalized engraving services at zero cost.</p>
+        
+        <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:2rem;">
+          <div style="display:flex; align-items:center; gap:0.8rem; font-size:1rem; color:var(--text-primary);"><i class="fas fa-check-circle" style="color:var(--accent);"></i> <span>Early catalog access and member-only pricing.</span></div>
+          <div style="display:flex; align-items:center; gap:0.8rem; font-size:1rem; color:var(--text-primary);"><i class="fas fa-check-circle" style="color:var(--accent);"></i> <span>Free hot-foil debossing on leather covers.</span></div>
+          <div style="display:flex; align-items:center; gap:0.8rem; font-size:1rem; color:var(--text-primary);"><i class="fas fa-check-circle" style="color:var(--accent);"></i> <span>Complimentary invitation to penmanship workshops.</span></div>
+        </div>
+        <a href="bulk-pricing.html" class="btn btn-primary" style="padding: 0.7rem 1.8rem; border-radius:30px;"><i class="fas fa-crown"></i> Join the Collectors Circle</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/collectors_box.png" alt="Aura Collectors Circle Box Details" style="width: 100%; border-radius: 20px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Curated Collections FAQs -->
+  <section class="collections-faq" id="collectionsFaq">
+    <div class="faq-container" style="max-width:1200px; text-align:center; display:block;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">FAQ Desk</span>
+      <h2>Collections FAQ</h2>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 2.5rem auto;">Everything you need to know about our themed stationary lookbooks and Collector Circle memberships.</p>
+      
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How often are new collections curated and released?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Our design team curates quarterly themed stationery collections matching seasonal colors and workspace needs. Subscription members receive these collections first.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I customize items in a curated lookbook bundle?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Absolutely. While our bundles are pre-assembled for convenience, you can add individual customization requests, such as gold foil initials or specific fountain pen nib sizes, at checkout.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Is the Collectors Circle open internationally?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. We ship our curated Collector Circle boxes to stationery enthusiasts worldwide. Shipping rates are calculated based on destination country at registration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'collections.html' && href === 'collections.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+      // Seasonal Tabs Carousel
+      const seasonalTabs = document.querySelectorAll('.seasonal-tab-btn');
+      const seasonalSlides = document.querySelectorAll('.seasonal-slide');
+      
+      seasonalTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          seasonalTabs.forEach(t => t.classList.remove('active'));
+          seasonalSlides.forEach(s => s.classList.remove('active'));
+          
+          tab.classList.add('active');
+          const target = tab.dataset.target;
+          document.getElementById(target).classList.add('active');
+        });
+      });
+
+      // Aesthetic Matcher
+      const matcherCards = document.querySelectorAll('.matcher-card');
+      const matcherResults = document.querySelectorAll('.matcher-result');
+      
+      matcherCards.forEach(card => {
+        card.addEventListener('click', () => {
+          matcherCards.forEach(c => c.classList.remove('active'));
+          matcherResults.forEach(r => r.classList.remove('active'));
+          
+          card.classList.add('active');
+          const matchVal = card.dataset.match;
+          document.getElementById(`res_${matchVal}`).classList.add('active');
+        });
+      });
+
+      // Collections FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          faqItems.forEach(i => i.classList.remove('active'));
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

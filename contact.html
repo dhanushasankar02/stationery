@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact Us | Aura Paper Stationery Support</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Contact Page specific styles */
+    .contact-section {
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-section:nth-of-type(even) {
+      background: var(--bg-body);
+    }
+    .contact-section:nth-of-type(odd) {
+      background: var(--bg-surface);
+    }
+    
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem auto;
+    }
+    
+    .section-badge {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Section 1: Hero */
+    .contact-hero {
+      position: relative;
+      padding: 8rem 2rem 7rem 2rem;
+      background: linear-gradient(rgba(12, 15, 19, 0.65), rgba(12, 15, 19, 0.7)), url('images/contact_hero_bg.png') no-repeat center center / cover;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .contact-hero-container {
+      max-width: 850px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .contact-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .contact-hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9) !important;
+      line-height: 1.6;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .contact-hero span {
+      color: var(--accent-light) !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-buttons .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .hero-buttons .btn-secondary {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .hero-buttons .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ffffff;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Section 2: Info Hub */
+    .info-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(20, 28, 38, 0.08);
+      border-color: var(--accent);
+    }
+    .info-card-icon {
+      background: var(--accent-light);
+      color: var(--accent);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    .info-card:hover .info-card-icon {
+      transform: rotate(-8deg) scale(1.05);
+    }
+    .info-card h3 {
+      font-size: 1.3rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .info-card p, .info-card a {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      text-decoration: none;
+    }
+    .info-card a:hover {
+      color: var(--accent);
+    }
+
+    /* Section 3: Interactive Form */
+    .form-layout {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .contact-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3.5rem 3rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-form-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .form-field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .form-input, .form-textarea {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    .submit-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover {
+      background: var(--link-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Section 4: Global stockists */
+    .stockists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .stockist-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .stockist-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    .stockist-coords {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .stockist-details {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .stockist-details i {
+      margin-inline-end: 0.4rem;
+      color: var(--text-secondary);
+      width: 16px;
+    }
+    
+    /* FAQ Section */
+    .faq-layout {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-item[open] {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item summary {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item summary::after {
+      content: '\f078';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .faq-content {
+      padding: 0 1.5rem 1.2rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      border-top: 1px solid transparent;
+    }
+    .faq-item[open] .faq-content {
+      border-color: var(--border);
+    }
+
+    /* Section 6: Social Wall Grid */
+    .social-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .social-post-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all 0.3s ease;
+    }
+    .social-post-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(20, 28, 38, 0.06);
+    }
+    .social-post-user {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .user-handle {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .social-post-content {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    .social-post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+    }
+    .social-post-likes i {
+      color: var(--accent);
+      margin-right: 0.3rem;
+    }
+
+    /* Media Queries */
+    @media (max-width: 992px) {
+      .info-hub-grid, .stockists-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .social-wall-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .contact-hero h1 {
+        font-size: 2.8rem;
+      }
+      .info-hub-grid, .stockists-grid, .social-wall-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .contact-form-card {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: Contact Hero Section -->
+  <section class="contact-hero" id="hero-section">
+    <div class="contact-hero-container">
+      <span style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.85rem; font-weight:600; color:var(--accent); display:block; margin-bottom:0.8rem;">Connect With Quill</span>
+      <h1>How Can We Assist You Today?</h1>
+      <p>Whether you're inquiring about custom wedding invite suites, volume corporate stamping, brand partnerships, or general store support, our concierge team is at your service.</p>
+      <div class="hero-buttons">
+        <a href="#form-section" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</a>
+        <a href="#showroom-section" class="btn btn-secondary"><i class="fas fa-store"></i> Visit Showroom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Contact Info Hub -->
+  <section class="contact-section" id="showroom-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Channels</span>
+        <h2 class="section-title">Support Directory</h2>
+        <p class="section-subtitle">Reach out to our specialized departments or schedule an appointment to browse our collections in person.</p>
+      </div>
+      
+      <div class="info-hub-grid">
+        <!-- Card 1: Flagship -->
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-store"></i>
+          </div>
+          <h3>Flagship Showroom</h3>
+          <p>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</p>
+          <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--accent);"></p>
+        </div>
+        <!-- Card 2: Phone -->
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <h3>Telephone Support</h3>
+          <p><a href="tel:+18005550190">+1 (800) 555-0190</a> (Toll-Free)</p>
+          <p style="font-size:0.85rem; margin-top:0.3rem;">Mon - Fri: 9:00 AM - 6:00 PM EST</p>
+        </div>
+        <!-- Card 3: Email -->
+        <div class="info-card">
+          <div class="info-card-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>Email Department</h3>
+          <p><a href="mailto:support@aurapaper.com">support@aurapaper.com</a> (Retail)</p>
+          <p><a href="mailto:corporate@aurapaper.com">corporate@aurapaper.com</a> (B2B)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3: Interactive Messaging Form -->
+  <section class="contact-section" id="form-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Correspondence</span>
+        <h2 class="section-title">Send a Message</h2>
+        <p class="section-subtitle">Fill out the fields below and our client relations team will respond within one business day.</p>
+      </div>
+      
+      <div class="form-layout">
+        <div class="contact-form-card">
+          <form class="form-grid" onsubmit="event.preventDefault(); alert('Your message has been safely delivered to our concierge! We will reply within 24 hours.'); this.reset();">
+            <div class="form-group-row">
+              <div class="form-field">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" class="form-input" placeholder="First Name" required>
+              </div>
+              <div class="form-field">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" class="form-input" placeholder="Last Name" required>
+              </div>
+            </div>
+            
+            <div class="form-group-row">
+              <div class="form-field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" class="form-input" placeholder="email@address.com" required>
+              </div>
+              <div class="form-field">
+                <label for="subject">Inquiry Subject *</label>
+                <select id="subject" class="form-input" style="height: auto; cursor:pointer;" required>
+                  <option value="general" selected>General Inquiry</option>
+                  <option value="corporate">Corporate / Event Orders</option>
+                  <option value="custom">Custom Engraving & Embellishing</option>
+                  <option value="support">Online Shop Support</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-field">
+              <label for="message">Message *</label>
+              <textarea id="message" class="form-textarea" rows="6" placeholder="How can we assist you? Tell us about your timeline or order specifications..." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Deliver Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Global Stockists -->
+  <section class="contact-section" id="stockists-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Boutiques</span>
+        <h2 class="section-title">Retail Stockists</h2>
+        <p class="section-subtitle">Find Quill custom diaries, journals, and wax seal accessories at premium retail locations around the globe.</p>
+      </div>
+      
+      <div class="stockists-grid">
+        <!-- Stockist 1 -->
+        <div class="stockist-card">
+          <div class="stockist-city">New York</div>
+          <div class="stockist-coords">40.7128° N, 74.0060° W</div>
+          <div class="stockist-details">
+            <p><i class="fas fa-map-marker-alt"></i> Soho Paperie Loft<br>250 Mercer St, Manhattan</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-phone-alt"></i> (212) 555-0130</p>
+          </div>
+        </div>
+        <!-- Stockist 2 -->
+        <div class="stockist-card">
+          <div class="stockist-city">London</div>
+          <div class="stockist-coords">51.5074° N, 0.1278° W</div>
+          <div class="stockist-details">
+            <p><i class="fas fa-map-marker-alt"></i> The Calligraphy Boutique<br>45 Jermyn St, Mayfair</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-phone-alt"></i> +44 20 7946 0145</p>
+          </div>
+        </div>
+        <!-- Stockist 3 -->
+        <div class="stockist-card">
+          <div class="stockist-city">Tokyo</div>
+          <div class="stockist-coords">35.6762° N, 139.6503° E</div>
+          <div class="stockist-details">
+            <p><i class="fas fa-map-marker-alt"></i> Ginza Pen & Ink Atelier<br>2-Chome Ginza, Chuo City</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-phone-alt"></i> +81 3 5555 0180</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Help & FAQ Accordions -->
+  <section class="contact-section" id="faq-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Support Answers</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Find quick answers to common inquiries regarding shipments, returns, and personalized crafting times.</p>
+      </div>
+      
+      <div class="faq-layout">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is your turnaround time for custom engraving?</summary>
+            <div class="faq-content">
+              Standard laser engraving and hot stamping takes 3-5 business days to craft before shipping. Bulk corporate orders or custom wedding dies require 10-14 days depending on volume.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What is your return policy for customized items?</summary>
+            <div class="faq-content">
+              Because customized and personalized products (embossed covers, custom crest seals, custom initials) are uniquely crafted for you, they cannot be returned or exchanged unless there is a manufacturer defect.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer corporate or volume discounts?</summary>
+            <div class="faq-content">
+              Yes, we offer structured volume discounts starting from 10 units. You can configure and estimate prices on our dedicated <a href="bulk-pricing.html">Bulk Pricing</a> page.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How can I track my online order?</summary>
+            <div class="faq-content">
+              Once your item is handed to the shipping courier, you will receive an automated tracking code via email. For special logistics inquiries, contact support@aurapaper.com.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Community Social Board -->
+  <section class="contact-section" id="social-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Community</span>
+        <h2 class="section-title">Join #QuillPenmanship</h2>
+        <p class="section-subtitle">Share your sketches, diary layouts, and wax stamping processes on Instagram or Pinterest to be featured on our weekly curation board.</p>
+      </div>
+      
+      <div class="social-wall-grid">
+        <!-- Post 1 -->
+        <div class="social-post-card">
+          <div class="social-post-user">
+            <div class="user-avatar">AM</div>
+            <div class="user-handle">@artisan_scribbles</div>
+          </div>
+          <p class="social-post-content">Just finished gold foil embossing my new Quill notebook. The paper is perfect for wet calligraphy ink! No bleeding at all.</p>
+          <div class="social-post-footer">
+            <span class="social-post-likes"><i class="fas fa-heart"></i> 142</span>
+            <span>2h ago</span>
+          </div>
+        </div>
+        <!-- Post 2 -->
+        <div class="social-post-card">
+          <div class="social-post-user">
+            <div class="user-avatar">EP</div>
+            <div class="user-handle">@elena_plans</div>
+          </div>
+          <p class="social-post-content">Organizing my week with the editorial layout diary. The linen cover feels so premium and durable on my desk. #plannercommunity</p>
+          <div class="social-post-footer">
+            <span class="social-post-likes"><i class="fas fa-heart"></i> 89</span>
+            <span>5h ago</span>
+          </div>
+        </div>
+        <!-- Post 3 -->
+        <div class="social-post-card">
+          <div class="social-post-user">
+            <div class="user-avatar">WS</div>
+            <div class="user-handle">@wax_seal_creations</div>
+          </div>
+          <p class="social-post-content">Creating wedding seals using the brass crest handle and gold-flecked burgundy wax. The flexible wax flows beautifully.</p>
+          <div class="social-post-footer">
+            <span class="social-post-likes"><i class="fas fa-heart"></i> 256</span>
+            <span>1d ago</span>
+          </div>
+        </div>
+        <!-- Post 4 -->
+        <div class="social-post-card">
+          <div class="social-post-user">
+            <div class="user-avatar">JC</div>
+            <div class="user-handle">@journal_collector</div>
+          </div>
+          <p class="social-post-content">Stunning leather journal collection from Aura Paper. Love the deckle edges and the classic look. Definitely worth it had I known!</p>
+          <div class="social-post-footer">
+            <span class="social-post-likes"><i class="fas fa-heart"></i> 118</span>
+            <span>3d ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'contact.html' && href === 'contact.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+    })();
+  </script>
+</body>
+</html>

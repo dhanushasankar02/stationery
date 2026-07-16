@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gallery | Aura Paper Fine Stationery Lookbook</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Gallery page specific styles */
+    .gallery-hero {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(30, 26, 23, 0.55), rgba(30, 26, 23, 0.6)), url('images/gallery_hero_bg.png') no-repeat center center / cover;
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .gallery-hero h1 {
+      font-size: 4rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .gallery-hero p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.65;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .gallery-hero span {
+      color: var(--accent-light) !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    
+    /* 1. Cinematic Lookbooks */
+    .video-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .video-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .video-thumbnail {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+      overflow: hidden;
+    }
+    .video-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.5s ease;
+    }
+    .video-card:hover .video-thumbnail img {
+      transform: scale(1.03);
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+    .video-card:hover .play-btn {
+      background: var(--accent);
+      color: #fff;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .video-info {
+      padding: 1.8rem;
+    }
+    .video-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    .video-info p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    /* 2. Behind the Lens */
+    .lens-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .lens-card {
+      text-align: center;
+      padding: 2rem;
+    }
+    .lens-card i {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .lens-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .lens-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    /* 3. Artisan Color Palettes */
+    .palette-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .palette-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .palette-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      text-align: center;
+    }
+    .palette-swatches {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .swatch-row:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+    .swatch-color {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .swatch-code {
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .swatch-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-left: auto;
+    }
+    
+    /* 4. Community Desk Submissions */
+    .community-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .community-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .community-img-wrapper {
+      position: relative;
+      aspect-ratio: 1/1;
+      overflow: hidden;
+    }
+    .community-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .community-card:hover .community-img-wrapper img {
+      transform: scale(1.04);
+    }
+    .community-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 14, 10, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: #fff;
+    }
+    .community-card:hover .community-overlay {
+      opacity: 1;
+    }
+    .community-info {
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .community-info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* 5. Studio Spotlight */
+    .studio-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-container {
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    
+    /* 6. Material Showcase (Replaced FAQ) */
+    .materials-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+    }
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .material-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      transition: all 0.3s ease;
+    }
+    .material-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .material-icon-wrapper {
+      background: var(--accent-light);
+      color: var(--accent);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
+      transition: all 0.3s ease;
+    }
+    .material-card:hover .material-icon-wrapper {
+      background: var(--accent);
+      color: #fff;
+    }
+    .material-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .material-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    body.dark-mode .material-icon-wrapper {
+      background: var(--bg-surface);
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .material-card:hover .material-icon-wrapper {
+      background: hsl(200, 95%, 50%);
+      color: #fff;
+    }
+    
+    /* Toast Alert Style */
+    .toast-alert {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(30, 26, 23, 0.9);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 10000;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    .toast-alert.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* Global Button Styles to Page */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.8rem !important;
+      border-radius: 30px !important;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      outline: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text) !important;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+    }
+    
+    /* Dark Mode overrides */
+    body.dark-mode .swatch-row {
+      background: var(--bg-surface);
+    }
+    body.dark-mode .swatch-row:hover {
+      border-color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .swatch-code {
+      color: var(--text-primary);
+    }
+    body.dark-mode .play-btn {
+      background: rgba(20, 28, 38, 0.95);
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .play-btn:hover {
+      background: hsl(200, 95%, 50%);
+      color: #fff;
+    }
+    body.dark-mode .lens-card i {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .btn-primary {
+      background: hsl(200, 95%, 50%);
+      border-color: hsl(200, 95%, 50%);
+      color: #ffffff !important;
+    }
+    body.dark-mode .btn-primary:hover {
+      background: hsl(200, 95%, 60%);
+      border-color: hsl(200, 95%, 60%);
+    }
+    
+    @media (max-width: 992px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .lens-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .palette-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .community-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .studio-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .materials-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    
+    .gallery-section {
+      padding: 5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .gallery-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      aspect-ratio: 1/1;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 14, 10, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .gallery-overlay p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    
+    @media (max-width: 992px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gallery Hero Section -->
+  <section class="gallery-hero">
+    <div class="gallery-hero-container">
+      <span style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.85rem; font-weight:600; color:var(--accent-light); display:block; margin-bottom:0.8rem; text-shadow: 0 2px 8px rgba(0,0,0,0.35);">Visual Aesthetics</span>
+      <h1>Artisan Lookbook Gallery</h1>
+      <p>A collection of high-definition shots showcasing desk accessories, fountain pen details, and monogram embossing craftsmanship.</p>
+    </div>
+  </section>
+
+  <!-- Gallery Grid Section -->
+  <section class="gallery-section">
+    <div class="gallery-grid">
+      <!-- Item 1 -->
+      <div class="gallery-item" onclick="window.location.href='products.html';">
+        <img src="images/luxury_stationery_hero.png" alt="Desk setup flat lay">
+        <div class="gallery-overlay">
+          <h3>The Scholar's Study</h3>
+          <p>Desk Setup</p>
+        </div>
+      </div>
+      <!-- Item 2 -->
+      <div class="gallery-item" onclick="window.location.href='products.html?cat=journals';">
+        <img src="images/leather_journal.png" alt="Monogram Tan Leather Journal">
+        <div class="gallery-overlay">
+          <h3>Tan Leather Bindings</h3>
+          <p>Monogram Notebooks</p>
+        </div>
+      </div>
+      <!-- Item 3 -->
+      <div class="gallery-item" onclick="window.location.href='products.html?cat=pens';">
+        <img src="images/fountain_pen.png" alt="Black & Gold fountain pen detail">
+        <div class="gallery-overlay">
+          <h3>Precision Nibs</h3>
+          <p>Writing Instruments</p>
+        </div>
+      </div>
+      <!-- Item 4 -->
+      <div class="gallery-item" onclick="window.location.href='products.html?cat=kits';">
+        <img src="images/wax_seal_kit.png" alt="Bespoke Wax Seal bead melting spoon">
+        <div class="gallery-overlay">
+          <h3>Melting Seals</h3>
+          <p>Wax Seal Sets</p>
+        </div>
+      </div>
+      <!-- Item 5 -->
+      <div class="gallery-item" onclick="window.location.href='products.html?cat=papers';">
+        <img src="images/writing_papers.png" alt="Heavy cotton deckle papers wrap">
+        <div class="gallery-overlay">
+          <h3>Cotton Envelopes</h3>
+          <p>Fine Deckle Papers</p>
+        </div>
+      </div>
+      <!-- Item 6 -->
+      <div class="gallery-item" onclick="window.location.href='products.html?cat=journals';">
+        <img src="images/journal_craft.png" alt="Aura Hand-Sewn Journal Crafting Detail">
+        <div class="gallery-overlay">
+          <h3>The Artisan's Journal</h3>
+          <p>Leather Crafting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Cinematic Lookbooks -->
+  <section class="video-section" id="cinematicLookbooks">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Cinematic Desk</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Aura Cinematic Lookbooks</h2>
+      <p style="color:var(--text-secondary);">Watch our styled workspaces and stationery sets in motion. Find matching gear in our catalog.</p>
+    </div>
+    
+    <div class="video-grid">
+      <!-- Video 1 -->
+      <div class="video-card">
+        <div class="video-thumbnail">
+          <div class="play-btn" onclick="alert('Playing lookbook clip: The Autumnal Study');"><i class="fas fa-play" style="margin-left:0.25rem;"></i></div>
+          <img src="images/leather_craft.png" alt="Autumn Study Desk Layout Video Clip">
+        </div>
+        <div class="video-info">
+          <h3>The Autumnal Study</h3>
+          <p>A focus on warm tan leathers, amber inkwells, and copperplate envelopes in late-evening soft lighting.</p>
+        </div>
+      </div>
+      
+      <!-- Video 2 -->
+      <div class="video-card">
+        <div class="video-thumbnail">
+          <div class="play-btn" onclick="alert('Playing lookbook clip: Modern Executive Study');"><i class="fas fa-play" style="margin-left:0.25rem;"></i></div>
+          <img src="images/navy_journal.png" alt="Modern Executive Desk Layout Video Clip">
+        </div>
+        <div class="video-info">
+          <h3>Modern Executive Study</h3>
+          <p>Minimalist slate journals, precise black fountain pen clips, and brushed aluminium trays designed for clarity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Behind the Lens (Photography tips) -->
+  <section class="lens-section" id="behindTheLens">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Art & Craft</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Behind the Lens</h2>
+      <p style="color:var(--text-secondary);">How we capture the texture, shadow, and geometry of fine stationery layouts.</p>
+    </div>
+    
+    <div class="lens-grid">
+      <div class="lens-card">
+        <i class="fas fa-sun"></i>
+        <h3>Natural Light Curation</h3>
+        <p>We shoot near north-facing windows during morning hours. This provides balanced soft shadows without high-contrast reflections on cover textures.</p>
+      </div>
+      <div class="lens-card">
+        <i class="fas fa-crop-simple"></i>
+        <h3>Macro Focus Geometry</h3>
+        <p>A flat-lay looks best when aligned to a grid. We place journals at 90-degree angles and fountain pens parallel to lines for structured visual flow.</p>
+      </div>
+      <div class="lens-card">
+        <i class="fas fa-sliders"></i>
+        <h3>Warm Palette</h3>
+        <p>We keep HSL balances soft, highlighting slate tones and gold monogram foils. This aligns digital screens with the feel of offline journaling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Artisan Color Palettes -->
+  <section class="palette-section" id="colorPalettes">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Design System</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Artisan Color Palettes</h2>
+      <p style="color:var(--text-secondary);">Click on any seasonal swatch row below to copy the HEX code to your clipboard.</p>
+    </div>
+    
+    <div class="palette-grid">
+      <!-- Palette 1 -->
+      <div class="palette-card">
+        <h3>Spring Botanical</h3>
+        <div class="palette-swatches">
+          <div class="swatch-row" onclick="copyToClipboard('#A3B899', 'Sage Green')">
+            <div class="swatch-color" style="background:#A3B899;"></div>
+            <span class="swatch-code">#A3B899</span>
+            <span class="swatch-label">Sage Green</span>
+          </div>
+          <div class="swatch-row" onclick="copyToClipboard('#F4EAE1', 'Pressed Linen')">
+            <div class="swatch-color" style="background:#F4EAE1;"></div>
+            <span class="swatch-code">#F4EAE1</span>
+            <span class="swatch-label">Pressed Linen</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Palette 2 -->
+      <div class="palette-card">
+        <h3>Autumn Vintage</h3>
+        <div class="palette-swatches">
+          <div class="swatch-row" onclick="copyToClipboard('#C88A58', 'Copper Amber')">
+            <div class="swatch-color" style="background:#C88A58;"></div>
+            <span class="swatch-code">#C88A58</span>
+            <span class="swatch-label">Copper Amber</span>
+          </div>
+          <div class="swatch-row" onclick="copyToClipboard('#4A3E3D', 'Walnut Dye')">
+            <div class="swatch-color" style="background:#4A3E3D;"></div>
+            <span class="swatch-code">#4A3E3D</span>
+            <span class="swatch-label">Walnut Dye</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Palette 3 -->
+      <div class="palette-card">
+        <h3>Winter Minimalist</h3>
+        <div class="palette-swatches">
+          <div class="swatch-row" onclick="copyToClipboard('#1E2A38', 'Slate Navy')">
+            <div class="swatch-color" style="background:#1E2A38;"></div>
+            <span class="swatch-code">#1E2A38</span>
+            <span class="swatch-label">Slate Navy</span>
+          </div>
+          <div class="swatch-row" onclick="copyToClipboard('#ECEFF1', 'Frosted Paper')">
+            <div class="swatch-color" style="background:#ECEFF1;"></div>
+            <span class="swatch-code">#ECEFF1</span>
+            <span class="swatch-label">Frosted Paper</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Community Desk Submissions -->
+  <section class="community-section" id="communityDesk">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Social Showcase</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Community Desk Showcases</h2>
+      <p style="color:var(--text-secondary);">Browse workstation setups curated by writers, designers, and educators worldwide.</p>
+    </div>
+    
+    <div class="community-grid">
+      <!-- Card 1 -->
+      <div class="community-card">
+        <div class="community-img-wrapper">
+          <div class="community-overlay"><span style="font-weight:600;"><i class="fab fa-instagram"></i> View Post</span></div>
+          <img src="images/monogram_emboss.png" alt="Aura planner flatlay by student user">
+        </div>
+        <div class="community-info">
+          <h4>@clara_writes</h4>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="community-card">
+        <div class="community-img-wrapper">
+          <div class="community-overlay"><span style="font-weight:600;"><i class="fab fa-instagram"></i> View Post</span></div>
+          <img src="images/gift_packaging.png" alt="Aura journal and pencils set by teacher user">
+        </div>
+        <div class="community-info">
+          <h4>@sterling_study</h4>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="community-card">
+        <div class="community-img-wrapper">
+          <div class="community-overlay"><span style="font-weight:600;"><i class="fab fa-instagram"></i> View Post</span></div>
+          <img src="images/collectors_box.png" alt="Aura school box set by parent user">
+        </div>
+        <div class="community-info">
+          <h4>@evelyn_plans</h4>
+        </div>
+      </div>
+      
+      <!-- Card 4 -->
+      <div class="community-card">
+        <div class="community-img-wrapper">
+          <div class="community-overlay"><span style="font-weight:600;"><i class="fab fa-instagram"></i> View Post</span></div>
+          <img src="images/about_hero_bg.png" alt="Aura watercolor desk setup by artist user">
+        </div>
+        <div class="community-info">
+          <h4>@artsy_lucas</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Studio Spotlight -->
+  <section class="studio-section" id="studioSpotlight">
+    <div class="studio-container">
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/bookbinding_studio.png" alt="Inside Our NY Bookbinding Studio Workbench" style="width:100%; border-radius: 20px;">
+      </div>
+      <div class="promo-content" style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Artisan Studio</span>
+        <h2>Inside Our NY Bookbinding Studio</h2>
+        <p>Step behind the scenes of Aura Paper. Every journal is bound using traditional cotton stitching frames, and hot stamp plates are hand-centered inside mechanical stamping machines. We dye leather covers in small, controlled batches using plant-based walnut and acorn dyes to protect fiber strength and ensure color depth that ages beautifully with use.</p>
+        <a href="about.html" class="btn btn-primary" style="padding: 0.7rem 1.8rem; border-radius:30px;"><i class="fas fa-book-open"></i> Read Our Studio Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Artisan Material Showcase -->
+  <section class="materials-section" id="artisanMaterials">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Textural Curation</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Artisan Material Showcase</h2>
+      <p style="color:var(--text-secondary);">The core tactile materials that define the look and longevity of Aura Paper creations.</p>
+    </div>
+    
+    <div class="materials-grid">
+      <!-- Material 1 -->
+      <div class="material-card">
+        <div class="material-icon-wrapper"><i class="fas fa-scroll"></i></div>
+        <h3>120 GSM Cotton Rag Paper</h3>
+        <p>Hand-pressed from recycled cotton fibers, leaving a soft, fibrous deckled edge that absorbs fountain pen inks.</p>
+      </div>
+      
+      <!-- Material 2 -->
+      <div class="material-card">
+        <div class="material-icon-wrapper"><i class="fas fa-sheet-plastic"></i></div>
+        <h3>Vegetable Tanned Leather</h3>
+        <p>Naturally dyed with plant walnut shells, creating a rich organic cover that builds a unique caramel patina over years of use.</p>
+      </div>
+      
+      <!-- Material 3 -->
+      <div class="material-card">
+        <div class="material-icon-wrapper"><i class="fas fa-pen-fancy"></i></div>
+        <h3>Oblique Brass Nib Holders</h3>
+        <p>Turned from solid walnut and fitted with adjustable brass flanges, balanced to reduce hand fatigue during long writing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Clipboard Alerts -->
+  <div class="toast-alert" id="swatchToast">HEX color code copied to clipboard!</div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+        }
+      });
+
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'gallery.html' && href === 'gallery.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+      // Copy to Clipboard Swatches
+      const toast = document.getElementById('swatchToast');
+      window.copyToClipboard = function(hex, name) {
+        navigator.clipboard.writeText(hex).then(() => {
+          if (toast) {
+            toast.textContent = `Copied "${name}" (${hex}) to clipboard!`;
+            toast.classList.add('show');
+            setTimeout(() => {
+              toast.classList.remove('show');
+            }, 2500);
+          }
+        }).catch(err => {
+          console.error('Failed to copy: ', err);
+        });
+      };
+
+
+
+    })();
+  </script>
+</body>
+</html>

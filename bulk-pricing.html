@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bulk Pricing | Aura Paper Corporate Stationery & Gift Sets</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Bulk Pricing Specific Style */
+    .bulk-section {
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .bulk-section:nth-of-type(even) {
+      background: var(--bg-body);
+    }
+    .bulk-section:nth-of-type(odd) {
+      background: var(--bg-surface);
+    }
+    
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem auto;
+    }
+    
+    .section-badge {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Section 1: Hero */
+    .bulk-hero {
+      position: relative;
+      padding: 8rem 2rem 7rem 2rem;
+      background: linear-gradient(rgba(12, 15, 19, 0.65), rgba(12, 15, 19, 0.7)), url('images/bulk_pricing_hero_bg.png') no-repeat center center / cover;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .bulk-hero-container {
+      max-width: 850px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .bulk-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .bulk-hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9) !important;
+      line-height: 1.6;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .bulk-hero span {
+      color: var(--accent-light) !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-buttons .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .hero-buttons .btn-secondary {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .hero-buttons .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ffffff;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Section 2: Calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .calculator-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .calculator-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .calc-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .calc-group label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .calc-select, .calc-input {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      color: var(--text-primary);
+      outline: none;
+      font-family: inherit;
+      width: 100%;
+    }
+    .calc-select:focus, .calc-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    
+    /* Range Slider */
+    .range-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .range-wrapper input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    .range-wrapper .calc-input {
+      width: 80px;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    
+    .calc-checkboxes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .calc-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .calc-checkbox-label input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    /* Result Card */
+    .calc-result-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 6rem;
+    }
+    .calc-result-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .calc-result-wrapper {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    .result-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .result-row.total .total-price {
+      color: var(--accent);
+    }
+    .apply-quote-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .apply-quote-btn:hover {
+      background: var(--link-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Section 3: Customization Services Showcase */
+    .services-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .custom-service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 1.8rem;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .custom-service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(20, 28, 38, 0.08);
+      border-color: var(--accent);
+    }
+    .custom-service-icon {
+      background: var(--accent-light);
+      color: var(--accent);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    .custom-service-card:hover .custom-service-icon {
+      transform: rotate(-10deg) scale(1.05);
+    }
+    .custom-service-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+    .custom-service-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Section 4: Ordering Process Timeline */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+      position: relative;
+    }
+    .process-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .process-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.95;
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+    .process-card:hover .process-num {
+      color: var(--accent);
+      opacity: 1;
+    }
+    body.dark-mode .process-num {
+      color: hsl(200, 95%, 65%);
+      opacity: 0.8;
+    }
+    body.dark-mode .process-card:hover .process-num {
+      opacity: 1;
+    }
+    .process-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+    .process-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Section 5: Client Case Studies & Partners */
+    .testimonials-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .testimonial-stars {
+      color: #fbbf24;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .testimonial-quote {
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-author {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .partners-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .partners-card h4 {
+      font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .partners-logo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .partner-logo-item {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    .partner-logo-item:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Section 6: FAQ & Quote Request Form */
+    .inquiry-faq-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    
+    /* FAQ Accordion (HTML <details> & <summary> styling) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-item[open] {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item summary {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none; /* Hide default arrow */
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none; /* Hide default arrow Safari */
+    }
+    .faq-item summary::after {
+      content: '\f078';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .faq-content {
+      padding: 0 1.5rem 1.2rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      border-top: 1px solid transparent;
+    }
+    .faq-item[open] .faq-content {
+      border-color: var(--border);
+    }
+    
+    /* Inquiry Form */
+    .inquiry-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .inquiry-form-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .inquiry-form input, .inquiry-form select, .inquiry-form textarea {
+      width: 100%;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .inquiry-form input:focus, .inquiry-form select:focus, .inquiry-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    .inquiry-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 8px;
+      padding: 0.95rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.5rem;
+    }
+    .inquiry-btn:hover {
+      background: var(--link-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Media Queries */
+    @media (max-width: 992px) {
+      .calc-layout, .testimonials-layout, .inquiry-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .services-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .calc-result-card {
+        position: static;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .services-showcase-grid, .process-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .bulk-hero h1 {
+        font-size: 2.6rem;
+      }
+      .inquiry-form-card {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: Bulk Hero Section -->
+  <section class="bulk-hero" id="hero-section">
+    <div class="bulk-hero-container">
+      <span style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.85rem; font-weight:600; color:var(--accent); display:block; margin-bottom:0.8rem;">Corporate, Weddings & Events</span>
+      <h1>Premium Customization & Tiered Pricing</h1>
+      <p>Elevate your corporate events, wedding celebrations, and client relationships. We offer bespoke hot stamping, laser engraving, and custom packaging. Calculate your tiered discounts below and request a formal quote.</p>
+      <div class="hero-buttons">
+        <a href="#calculator-section" class="btn btn-primary"><i class="fas fa-calculator"></i> Estimate Pricing</a>
+        <a href="#inquiry-section" class="btn btn-secondary"><i class="fas fa-envelope"></i> Request Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Interactive Pricing Calculator -->
+  <section class="bulk-section" id="calculator-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Cost Estimator</span>
+        <h2 class="section-title">Volume Pricing Calculator</h2>
+        <p class="section-subtitle">Select your fine product, choose quantities, and customize with bespoke add-ons to see our volume discounts applied instantly.</p>
+      </div>
+      
+      <div class="calc-layout">
+        <!-- Input controls -->
+        <div class="calculator-card">
+          <h3>Configure Your Order</h3>
+          <div class="calc-form">
+            <!-- Product selection -->
+            <div class="calc-group">
+              <label for="calcProduct">Select Fine Stationery</label>
+              <select id="calcProduct" class="calc-select">
+                <option value="45" selected>Gold-Trim Leather Journal ($45.00)</option>
+                <option value="120">Luxury Black & Gold Fountain Pen ($120.00)</option>
+                <option value="38">Artisan Brass Wax Seal Kit ($38.00)</option>
+                <option value="28">Deckle-Edge Cotton Paper Pack ($28.00)</option>
+              </select>
+            </div>
+            
+            <!-- Quantity with Sync Range Slider -->
+            <div class="calc-group">
+              <label for="calcQty">Quantity (Minimum order of 10 for bulk rates)</label>
+              <div class="range-wrapper">
+                <input type="range" id="calcQtySlider" min="1" max="500" value="25">
+                <input type="number" id="calcQty" class="calc-input" min="1" max="1000" value="25">
+              </div>
+            </div>
+            
+            <!-- Customizations -->
+            <div class="calc-group">
+              <label>Bespoke Add-ons</label>
+              <div class="calc-checkboxes">
+                <label class="calc-checkbox-label">
+                  <input type="checkbox" id="calcEmboss">
+                  <span>Custom Logo Embossing / Engraving (+$3.00/unit)</span>
+                </label>
+                <label class="calc-checkbox-label">
+                  <input type="checkbox" id="calcWrap">
+                  <span>Premium Linen Gift Box Packaging (+$5.00/unit)</span>
+                </label>
+                <label class="calc-checkbox-label">
+                  <input type="checkbox" id="calcFast">
+                  <span>Express 7-Day Production Turnaround (+$2.50/unit)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Live Result Display -->
+        <div class="calc-result-card">
+          <h3>Pricing Summary</h3>
+          <div class="calc-result-wrapper">
+            <div class="result-row">
+              <span>Selected Product Base Price:</span>
+              <span id="basePrice">$45.00</span>
+            </div>
+            <div class="result-row">
+              <span>Volume Discount Rate:</span>
+              <span id="discountRate">15% Off</span>
+            </div>
+            <div class="result-row">
+              <span>Bespoke Personalization:</span>
+              <span id="customCost">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span>Gift Wrapping:</span>
+              <span id="wrapCost">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span>Production Turnaround:</span>
+              <span id="fastCost">Standard (10-14 days)</span>
+            </div>
+            <div class="result-row total">
+              <span>Estimated Total:</span>
+              <span id="calcTotal" class="total-price">$956.25</span>
+            </div>
+          </div>
+          <button type="button" class="apply-quote-btn" id="applyQuoteBtn">
+            <i class="fas fa-file-invoice-dollar"></i> Apply Details & Request Quote
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Premium Customization Services -->
+  <section class="bulk-section" id="services-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Bespoke Options</span>
+        <h2 class="section-title">Premium Customization Services</h2>
+        <p class="section-subtitle">Our in-house design and artisan workshops offer elite branding options to make your stationery gifts truly unforgettable.</p>
+      </div>
+      
+      <div class="services-showcase-grid">
+        <div class="custom-service-card">
+          <div class="custom-service-icon">
+            <i class="fas fa-stamp"></i>
+          </div>
+          <h4>Hot Foil Stamping</h4>
+          <p>Debossing with high-quality gold, silver, rose-gold, or blind foils. Ideal for fine leather covers and thick linen boxes.</p>
+        </div>
+        <div class="custom-service-card">
+          <div class="custom-service-icon">
+            <i class="fas fa-pen-fancy"></i>
+          </div>
+          <h4>Precision Engraving</h4>
+          <p>High-resolution laser engraving for luxury fountain pens and heavy metal wax seal handles. Perfect for initials and corporate.</p>
+        </div>
+        <div class="custom-service-card">
+          <div class="custom-service-icon">
+            <i class="fas fa-box-open"></i>
+          </div>
+          <h4>Linen Presentation Box</h4>
+          <p>Each book is hand-wrapped in acid-free tissue paper and housed in a rigid linen-texture gift box with a custom personalized print.</p>
+        </div>
+        <div class="custom-service-card">
+          <div class="custom-service-icon">
+            <i class="fas fa-signature"></i>
+          </div>
+          <h4>Custom Wax Seals</h4>
+          <p>Have your custom wedding crest or business brand turned into a custom brass die, paired with custom-blended flexible wax colors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Ordering Process Timeline -->
+  <section class="bulk-section" id="process-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Our Workflow</span>
+        <h2 class="section-title">The Bespoke Process</h2>
+        <p class="section-subtitle">From initial estimate to final courier delivery, our dedicated corporate relations team handles every detail of your order.</p>
+      </div>
+      
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="process-num">01</div>
+          <h4>Configure & Quote</h4>
+          <p>Configure your desired quantity and options in the calculator, and submit your inquiry to receive a formal.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">02</div>
+          <h4>Digital Mockups</h4>
+          <p>Our design studio provides high-fidelity digital mockups showing logo placement and color.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">03</div>
+          <h4>Artisan Production</h4>
+          <p>Our workshop team prints, binds, stamps, and engraves your stationery by hand, ensuring.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">04</div>
+          <h4>Secure Logistics</h4>
+          <p>Items are carefully nestled in padded shipping crates and dispatched via express tracking services globally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Client Testimonials & Corporate Partners -->
+  <section class="bulk-section" id="testimonials-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Client Success</span>
+        <h2 class="section-title">Corporate Partnerships & Stories</h2>
+        <p class="section-subtitle">We partner with leading corporate firms, luxury hotels, and wedding planners around the world. Here's what they say.</p>
+      </div>
+      
+      <div class="testimonials-layout">
+        <!-- Testimonials -->
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-quote">"We ordered 150 gold-trimmed leather journals for our annual leadership summit. The logo embossing was absolutely flawless and the premium paper stock."</p>
+            <div class="testimonial-author">Clara M. — VP of Design, Zenith Corp</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-quote">"Quill crafted 80 custom wax seal kits for our luxury resort guest welcome packs. The craftsmanship has become a true signature touch."</p>
+            <div class="testimonial-author">David K. — Guest Relations Director, The Peninsula</div>
+          </div>
+        </div>
+        
+        <!-- Corporate Partners Grid -->
+        <div class="partners-card">
+          <h4>Trusted By Industry Leaders</h4>
+          <div class="partners-logo-grid">
+            <div class="partner-logo-item">Zenith Corp</div>
+            <div class="partner-logo-item">Apex Design</div>
+            <div class="partner-logo-item">Summit Group</div>
+            <div class="partner-logo-item">Meridian Inc</div>
+            <div class="partner-logo-item">Velo Agency</div>
+            <div class="partner-logo-item">The Peninsula</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FAQs & Request Formal Quote -->
+  <section class="bulk-section" id="inquiry-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Quote & FAQ</span>
+        <h2 class="section-title">Finalize Your Order Details</h2>
+        <p class="section-subtitle">Have questions? Read our FAQs below, or fill out the formal inquiry form and our corporate specialist will contact you with a formal quote within 24 hours.</p>
+      </div>
+      
+      <div class="inquiry-faq-layout">
+        <!-- FAQ Accordion -->
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is the minimum order quantity?</summary>
+            <div class="faq-content">
+              Bulk rates and custom personalization options start at a minimum of 10 units. Discounts increase at 25, 50, and 100+ units.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I order a custom sample before committing?</summary>
+            <div class="faq-content">
+              Yes, we can produce custom pre-production physical samples with your logo stamped. The sample fee is refundable once your bulk order is finalized.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What are the typical lead times?</summary>
+            <div class="faq-content">
+              Standard custom orders are handcrafted and delivered in 10-14 business days from digital proof approval. Express 7-day turnaround is available as a configurable add-on.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you ship internationally?</summary>
+            <div class="faq-content">
+              Yes, we offer fully insured express worldwide shipping. Import customs duties and localized clearance processes are handled entirely by our logistics brokers.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I combine different products for bulk discounts?</summary>
+            <div class="faq-content">
+              Yes! We offer mixed-bundle tier discounts when you order matching collections (e.g., pairing a leather journal with a custom-engraved pen). Contact our team for a tailored quote.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are design templates available for custom logos?</summary>
+            <div class="faq-content">
+              Absolutely. We provide downloadable layout guidelines in PDF, AI, and SVG formats containing exact dimensions for leather embossing plates, pen engraving surfaces, and wax seal stamps.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer institutional or school discounts?</summary>
+            <div class="faq-content">
+              Yes! Verified K-12 classrooms, universities, and registered non-profits receive an additional 15% discount on all custom printing, lamination, and student workshop sessions.
+            </div>
+          </details>
+        </div>
+        
+        <!-- Quote Form -->
+        <div class="inquiry-form-card">
+          <h3>Request Formal Quote</h3>
+          <form class="inquiry-form" onsubmit="event.preventDefault(); alert('Quote Request received! Our corporate manager will contact you with a PDF proposal shortly.'); this.reset();">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formName">Full Name *</label>
+                <input type="text" id="formName" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label for="formEmail">Business Email *</label>
+                <input type="email" id="formEmail" placeholder="Business Email" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formCompany">Company / Event Name</label>
+                <input type="text" id="formCompany" placeholder="Company Name">
+              </div>
+              <div class="form-group">
+                <label for="formProduct">Selected Product *</label>
+                <select id="formProduct" required>
+                  <option value="Gold-Trim Leather Journal">Gold-Trim Leather Journal</option>
+                  <option value="Luxury Black & Gold Fountain Pen">Luxury Black & Gold Fountain Pen</option>
+                  <option value="Artisan Brass Wax Seal Kit">Artisan Brass Wax Seal Kit</option>
+                  <option value="Deckle-Edge Cotton Paper Pack">Deckle-Edge Cotton Paper Pack</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formQty">Required Quantity *</label>
+                <input type="number" id="formQty" min="1" value="25" required>
+              </div>
+              <div class="form-group">
+                <label for="formCustomType">Primary Customization</label>
+                <select id="formCustomType">
+                  <option value="Logo Embossing">Logo Embossing</option>
+                  <option value="Laser Engraving">Laser Engraving</option>
+                  <option value="Wax Seal Die">Wax Seal Die</option>
+                  <option value="None">No Customization</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formPhone">Contact Phone *</label>
+                <input type="tel" id="formPhone" placeholder="Phone Number" required>
+              </div>
+              <div class="form-group">
+                <label for="formDate">Needed Delivery Date</label>
+                <input type="date" id="formDate">
+              </div>
+            </div>
+            
+            
+            <button type="submit" class="inquiry-btn">Submit Quote Request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Calculator DOM Elements
+      const calcProduct = document.getElementById('calcProduct');
+      const calcQty = document.getElementById('calcQty');
+      const calcQtySlider = document.getElementById('calcQtySlider');
+      const calcEmboss = document.getElementById('calcEmboss');
+      const calcWrap = document.getElementById('calcWrap');
+      const calcFast = document.getElementById('calcFast');
+      
+      const basePriceDisp = document.getElementById('basePrice');
+      const discountDisp = document.getElementById('discountRate');
+      const customCostDisp = document.getElementById('customCost');
+      const wrapCostDisp = document.getElementById('wrapCost');
+      const fastCostDisp = document.getElementById('fastCost');
+      const totalDisp = document.getElementById('calcTotal');
+      
+      // Inquiry Form Sync Elements
+      const applyQuoteBtn = document.getElementById('applyQuoteBtn');
+      const formProduct = document.getElementById('formProduct');
+      const formQty = document.getElementById('formQty');
+      const formName = document.getElementById('formName');
+
+      function calculateBulkPricing() {
+        const basePrice = parseFloat(calcProduct.value);
+        let qty = parseInt(calcQty.value);
+        if (isNaN(qty) || qty < 1) qty = 1;
+        
+        const hasEmboss = calcEmboss.checked;
+        const hasWrap = calcWrap.checked;
+        const hasFast = calcFast.checked;
+
+        // Discount brackets
+        let discount = 0; // percentage
+        if (qty >= 10 && qty < 25) discount = 0.10; // 10%
+        else if (qty >= 25 && qty < 50) discount = 0.15; // 15%
+        else if (qty >= 50 && qty < 100) discount = 0.20; // 20%
+        else if (qty >= 100) discount = 0.30; // 30%
+
+        const unitBasePrice = basePrice * (1 - discount);
+        const embossCharge = hasEmboss ? 3.00 : 0.00;
+        const wrapCharge = hasWrap ? 5.00 : 0.00;
+        const fastCharge = hasFast ? 2.50 : 0.00;
+        
+        const total = (unitBasePrice + embossCharge + wrapCharge + fastCharge) * qty;
+
+        basePriceDisp.textContent = `$${basePrice.toFixed(2)}`;
+        discountDisp.textContent = discount > 0 ? `${(discount * 100)}% Off` : "0% (Min 10 units for discount)";
+        customCostDisp.textContent = hasEmboss ? `+$3.00/unit (+$${(qty * 3).toFixed(2)})` : "$0.00";
+        wrapCostDisp.textContent = hasWrap ? `+$5.00/unit (+$${(qty * 5).toFixed(2)})` : "$0.00";
+        fastCostDisp.textContent = hasFast ? `+$2.50/unit (+$${(qty * 2.5).toFixed(2)})` : "Standard (10-14 days)";
+        totalDisp.textContent = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      }
+
+      // Sync Number input and Range slider
+      if (calcQty && calcQtySlider) {
+        calcQty.addEventListener('input', () => {
+          calcQtySlider.value = calcQty.value;
+          calculateBulkPricing();
+        });
+        calcQtySlider.addEventListener('input', () => {
+          calcQty.value = calcQtySlider.value;
+          calculateBulkPricing();
+        });
+      }
+
+      calcProduct.addEventListener('change', calculateBulkPricing);
+      calcEmboss.addEventListener('change', calculateBulkPricing);
+      calcWrap.addEventListener('change', calculateBulkPricing);
+      calcFast.addEventListener('change', calculateBulkPricing);
+
+      // Initial run
+      calculateBulkPricing();
+
+      // Sync with Inquiry Form and Scroll down
+      if (applyQuoteBtn) {
+        applyQuoteBtn.addEventListener('click', () => {
+          // Sync product selection
+          const selectedText = calcProduct.options[calcProduct.selectedIndex].text.split(' ($')[0].trim();
+          for (let i = 0; i < formProduct.options.length; i++) {
+            if (formProduct.options[i].value === selectedText) {
+              formProduct.selectedIndex = i;
+              break;
+            }
+          }
+          
+          // Sync quantity
+          formQty.value = calcQty.value;
+          
+          // Sync customization dropdown based on checkboxed state
+          const formCustomType = document.getElementById('formCustomType');
+          if (calcEmboss.checked) {
+            formCustomType.value = calcProduct.selectedIndex === 1 ? "Laser Engraving" : "Logo Embossing";
+          } else {
+            formCustomType.value = "None";
+          }
+
+          // Scroll to the inquiry section smoothly
+          const targetSection = document.getElementById('inquiry-section');
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+            // Focus on Name input
+            setTimeout(() => {
+              if (formName) formName.focus();
+            }, 800);
+          }
+        });
+      }
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'bulk-pricing.html' && href === 'bulk-pricing.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+  <!-- Brand logo: elegant quill with a sheet of paper or lines -->
+  <path d="M497.9 142.1l-48-48c-18.7-18.7-49.1-18.7-67.9 0l-45.3 45.3 115.9 115.9 45.3-45.3c18.7-18.8 18.7-49.2 0-67.9zM312.4 163.7L32 444V480h36l280.3-280.3-35.9-36zM56 424h18.3l193.3-193.3-18.3-18.3L56 405.7V424z" fill="#bfa15f"/>
+  <path d="M464 480c0 17.7-14.3 32-32 32H80c-17.7 0-32-14.3-32-32V256h48v176h320V128h-96V80h96c17.7 0 32 14.3 32 32v368z" fill="#2d3748" opacity="0.8"/>
+</svg>

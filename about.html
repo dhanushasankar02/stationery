@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About Us | Aura Paper Heritage & Design</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    :root {
+      --font-serif: 'Playfair Display', serif;
+    }
+
+    /* about page custom (original + new sections) */
+    .about-hero {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(30, 26, 23, 0.55), rgba(30, 26, 23, 0.6)), url('images/about_hero_bg.png') no-repeat center center / cover;
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-hero-container { max-width: 800px; margin:0 auto; z-index: 2; }
+    .about-hero h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 1.5rem; color: #ffffff; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+    .about-hero p { font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); line-height: 1.65; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+    .about-hero span { color: var(--accent-light) !important; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+
+    .about-content { padding: 5rem 2rem; max-width: 1200px; margin:0 auto; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; margin-bottom: 5rem;
+    }
+    .about-grid.reverse > .about-text { order: 2; }
+    .about-grid.reverse > .about-img-wrapper { order: 1; }
+    .about-img-wrapper { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .about-text h2 { font-size: 2.2rem; margin-bottom: 1.2rem; color: var(--text-primary); }
+    .about-text p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem; }
+
+    .stats-section {
+      background: var(--footer-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 4rem 2rem; text-align: center;
+    }
+    .stats-container { max-width: 1000px; margin:0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap:2rem; }
+    .stat-card h3 { font-size:3rem; font-family: var(--font-serif); color: var(--accent); margin-bottom:0.5rem; }
+    .stat-card p { font-size:0.95rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing:0.1em; }
+
+    /* ---- NEW 6 SECTIONS (different styles) ---- */
+    .new-section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .new-section:last-child { border-bottom: none; }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.1rem;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      background: var(--bg-surface);
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-6px); }
+    .feature-card i { font-size: 2.8rem; color: var(--accent); margin-bottom: 1rem; }
+    .feature-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .feature-card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: var(--bg-surface);
+      padding: 2rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--accent);
+    }
+    .testimonial-card p { font-style: italic; color: var(--text-secondary); }
+    .testimonial-card .author { margin-top: 1rem; font-weight: 600; }
+
+    .timeline {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding-left: 2.2rem;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .timeline-item {
+      position: relative;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.55rem;
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-body);
+      box-shadow: 0 0 0 2px var(--accent);
+      transition: all 0.3s ease;
+    }
+    .timeline-item:hover::before {
+      background: var(--bg-body);
+      border-color: var(--accent);
+    }
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 80px;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .timeline-desc {
+      flex: 1;
+    }
+    .timeline-desc h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin: 0 0 0.4rem 0;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .timeline-desc p {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 480px) {
+      .timeline {
+        padding-left: 1.5rem;
+        gap: 2rem;
+      }
+      .timeline-item::before {
+        left: -1.85rem;
+        top: 0.35rem;
+      }
+      .timeline-year {
+        font-size: 1.4rem;
+        min-width: 60px;
+      }
+      .timeline-desc h4 {
+        font-size: 1.1rem;
+      }
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .step { background: var(--bg-surface); padding: 2rem 1rem; border-radius: 40px 40px 20px 20px; box-shadow: var(--shadow-sm); }
+    .step .num { font-size: 3rem; font-weight: 700; color: var(--accent); opacity: 0.95; font-family: 'Playfair Display', serif; }
+    body.dark-mode .step .num { color: hsl(200, 95%, 65%); opacity: 0.8; }
+    .step h4 { margin: 0.5rem 0; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .team-member { background: var(--bg-surface); padding: 1.5rem; border-radius: 30px; box-shadow: var(--shadow-sm); }
+    .team-member .avatar { font-size: 4rem; color: var(--accent); }
+
+    .values-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .value-badge {
+      background: var(--bg-surface);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid, .about-grid.reverse { grid-template-columns: 1fr; gap:2.5rem; }
+      .about-grid.reverse > .about-text { order: 1; }
+      .about-grid.reverse > .about-img-wrapper { order: 2; }
+      .stats-container { grid-template-columns: 1fr; gap:2.5rem; }
+      .about-hero h1 { font-size:2.6rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Hero (original) -->
+  <section class="about-hero">
+    <div class="about-hero-container">
+      <span style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.85rem; font-weight:600; color:var(--accent); display:block; margin-bottom:0.8rem;">Heritage & Philosophy</span>
+      <h1>Preserving the Art of Handwriting</h1>
+      <p>Aura Paper was founded with a simple vision: to design fine writing tools and tactile notebooks that inspire creativity, focus, and mindfulness in a digital world.</p>
+    </div>
+  </section>
+
+  <!-- About Content (original 2 grids) -->
+  <section class="about-content">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Handcrafted with Fine Materials</h2>
+        <p>Every Aura Paper journal is bound using premium leathers sourced from vegetable tanneries that follow strict ecological guidelines. Our papers feature a custom linen-cotton blend, carefully sized to prevent fountain pen feathering and bleed-through.</p>
+        <p>We believe that writing tools are not just commodities, but companions on your creative journey. That is why we dedicate weeks to testing ink absorption, drying times, and bindings.</p>
+      </div>
+      <div class="about-img-wrapper">
+        <img src="images/journal_craft.png" alt="Handcrafting journals">
+      </div>
+    </div>
+    <div class="about-grid reverse" style="border-bottom: none; margin-bottom: 0; padding-bottom: 2rem;">
+      <div class="about-text">
+        <h2>Designed to Last a Lifetime</h2>
+        <p>Our bound journals feature thread-sewn lay-flat binding, allowing you to sketch and write comfortably from margin to margin. Every fountain pen is fitted with balanced weight distribution and precision-forged metal nibs, providing a smooth pen-to-paper feel.</p>
+        <p>Our commitment to sustainability means all our wood-based products utilize FSC-certified paper, and our writing pens feature easy-to-refill ink converters, reducing plastic waste.</p>
+      </div>
+      <div class="about-img-wrapper">
+        <img src="images/leather_craft.png" alt="Leather craftsmanship">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats (original) -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-card"><h3>15+</h3><p>Years of Heritage</p></div>
+      <div class="stat-card"><h3>100%</h3><p>FSC Certified Paper</p></div>
+      <div class="stat-card"><h3>40k+</h3><p>Inspired Creators</p></div>
+    </div>
+  </section>
+
+  <!-- ============= NEW 6 SECTIONS ============= -->
+
+  <!-- 1. FEATURES / WHY US -->
+  <section class="new-section">
+    <h2 class="section-title">Why Aura Paper?</h2>
+    <p class="section-subtitle">Every detail is thoughtfully considered to elevate your writing experience.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><i class="fas fa-feather-alt"></i><h3>Archival</h3><p>Acid-free, pH-neutral paper that preserves your words for generations.</p></div>
+      <div class="feature-card"><i class="fas fa-leaf"></i><h3>Sustainable</h3><p>All wood pulp is FSC-certified and we use vegetable-based inks.</p></div>
+      <div class="feature-card"><i class="fas fa-pen-fancy"></i><h3>Precision Nibs</h3><p>German-crafted nibs with iridium tipping for effortless flow.</p></div>
+      <div class="feature-card"><i class="fas fa-book-open"></i><h3>Lay-Flat</h3><p>Thread-sewn spines allow the notebook to open completely flat.</p></div>
+    </div>
+  </section>
+
+  <!-- 2. TESTIMONIALS -->
+  <section class="new-section">
+    <h2 class="section-title">What Our Community Says</h2>
+    <p class="section-subtitle">From calligraphers to novelists, creators trust our tools.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><p>“The paper is a dream for fountain pens — no feathering, just pure expression.”</p><div class="author">— Elena R., Calligrapher</div></div>
+      <div class="testimonial-card"><p>“I’ve used many journals, but Aura’s leather-bound notebooks are in a class of their own.”</p><div class="author">— Marcus T., Writer</div></div>
+      <div class="testimonial-card"><p>“Their commitment to sustainability is genuine and inspiring. Beautiful products.”</p><div class="author">— Sofia L., Designer</div></div>
+    </div>
+  </section>
+
+  <!-- 3. TIMELINE / MILESTONES -->
+  <section class="new-section">
+    <h2 class="section-title">Our Journey</h2>
+    <p class="section-subtitle">Milestones that shaped our heritage.</p>
+    <div class="timeline">
+      <div class="timeline-item"><span class="timeline-year">2010</span><div class="timeline-desc"><h4>Founded in Florence</h4><p>Inspired by Renaissance papermaking traditions, we began crafting our.</p></div></div>
+      <div class="timeline-item"><span class="timeline-year">2014</span><div class="timeline-desc"><h4>First Fountain Pen</h4><p>Launched our signature pen with a hand-polished 14k gold nib.</p></div></div>
+      <div class="timeline-item"><span class="timeline-year">2019</span><div class="timeline-desc"><h4>Zero-Waste Commitment</h4><p>Transitioned to 100% recyclable packaging and carbon-neutral shipping.</p></div></div>
+      <div class="timeline-item"><span class="timeline-year">2024</span><div class="timeline-desc"><h4>Global Community</h4><p>Reached 40,000 creators worldwide and opened our first flagship studio.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 4. PROCESS / HOW WE WORK -->
+  <section class="new-section">
+    <h2 class="section-title">From Sketch to Shelf</h2>
+    <p class="section-subtitle">Every product goes through a meticulous process.</p>
+    <div class="process-steps">
+      <div class="step"><div class="num">01</div><h4>Design</h4><p>Prototyped and refined by our in-house artisans.</p></div>
+      <div class="step"><div class="num">02</div><h4>Material Selection</h4><p>Only premium, sustainable materials are chosen.</p></div>
+      <div class="step"><div class="num">03</div><h4>Handcrafting</h4><p>Bound, stitched, and finished by skilled hands.</p></div>
+      <div class="step"><div class="num">04</div><h4>Quality Control</h4><p>Each piece is inspected for perfection.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. MEET THE TEAM -->
+  <section class="new-section">
+    <h2 class="section-title">The Artisans Behind the Brand</h2>
+    <p class="section-subtitle">Passionate creators dedicated to the craft.</p>
+    <div class="team-grid">
+      <div class="team-member"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Giulia Bianchi</h4><p>Founder & Creative Director</p></div>
+      <div class="team-member"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Marco Rossi</h4><p>Master Bookbinder</p></div>
+      <div class="team-member"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Elena Vieri</h4><p>Pen Designer</p></div>
+      <div class="team-member"><div class="avatar"><i class="fas fa-user-circle"></i></div><h4>Luca Moretti</h4><p>Sustainability Lead</p></div>
+    </div>
+  </section>
+
+  <!-- 6. CORE VALUES -->
+  <section class="new-section" style="border-bottom: none;">
+    <h2 class="section-title">Our Guiding Principles</h2>
+    <p class="section-subtitle">Values that define every decision we make.</p>
+    <div class="values-list">
+      <span class="value-badge"><i class="fas fa-palette"></i> Craftsmanship</span>
+      <span class="value-badge"><i class="fas fa-recycle"></i> Sustainability</span>
+      <span class="value-badge"><i class="fas fa-heart"></i> Integrity</span>
+      <span class="value-badge"><i class="fas fa-lightbulb"></i> Innovation</span>
+      <span class="value-badge"><i class="fas fa-users"></i> Community</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          // Rotate hamburger icon slightly for aesthetic feedback
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'index.html' && href === '#'))) {
+          // If home, handle specific states
+          if (href === '#') {
+            // Keep home highlighted if on home1 or home2
+            if (currentPath === 'index.html' || currentPath === 'home2.html') {
+              link.classList.add('active');
+            }
+          } else {
+            link.classList.add('active');
+          }
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Services | Aura Paper Custom Stationery & Engraving</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Services page specific styles */
+    .services-hero {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(30, 26, 23, 0.55), rgba(30, 26, 23, 0.6)), url('images/services_hero_bg.png') no-repeat center center / cover;
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .services-hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .services-hero h1 {
+      font-size: 4rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .services-hero p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.65;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .services-hero span {
+      color: var(--accent-light) !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    
+    .services-grid {
+      padding: 5rem 2rem 2.5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+    
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(44, 34, 24, 0.08);
+      border-color: var(--accent);
+    }
+    
+    .service-icon {
+      background: var(--accent-light);
+      color: var(--accent);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-card h2 {
+      font-size: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-btn {
+      margin-top: auto;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent);
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .service-btn:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+      color: var(--accent-text);
+    }
+    
+    @media (max-width: 992px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 768px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .services-hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+    
+    /* 1. Service Workflow */
+    .workflow-section {
+      background: var(--bg-body);
+      padding: 2.5rem 2rem 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .step-card {
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0 auto 1.5rem auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    /* 2. Custom Embossing Pricing */
+    .pricing-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .pricing-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .price-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1.5rem 0;
+    }
+    .price-features {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    
+    /* 3. Calligraphy & Penmanship Workshop Schedule */
+    .schedule-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule-list {
+      max-width: 1000px;
+      margin: 3.5rem auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .schedule-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 2.5rem;
+      display: grid;
+      grid-template-columns: 180px 1fr 180px;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .schedule-date {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    
+    /* 4. School District Custom Printing Calculator */
+    .calculator-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-container {
+      max-width: 800px;
+      margin: 3rem auto 0 auto;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+    .form-group label {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    .form-group select, .form-group input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .calc-result-box {
+      margin-top: 2rem;
+      padding: 2rem;
+      background: var(--accent-light);
+      border-radius: 12px;
+      text-align: center;
+    }
+    
+    /* 5. Corporate & Institutional Branding Consultations */
+    .branding-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .branding-container {
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    
+    /* 6. Services FAQs */
+    .services-faq {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+    }
+    .faq-container {
+      max-width: 900px;
+      margin: 3rem auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-body);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .faq-question {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      color: var(--text-primary);
+    }
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-answer {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      max-height: 200px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    @media (max-width: 992px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .branding-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+    @media (max-width: 768px) {
+      .workflow-steps {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+        text-align: center;
+      }
+    }
+    
+    /* Dark Mode readability overrides for accent texts */
+    body.dark-mode .schedule-date {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .price-value {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode #calcEstimateText {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .workflow-steps .step-num {
+      background: hsl(200, 95%, 50%);
+      color: #ffffff;
+    }
+    body.dark-mode .calc-result-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .form-group select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+    
+    /* Global Button Styles to Page */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.8rem !important;
+      border-radius: 30px !important;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      outline: none;
+    }
+    .pricing-card .btn {
+      margin-top: auto;
+      width: auto;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text) !important;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent) !important;
+      border-color: var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: var(--accent-text) !important;
+      transform: translateY(-2px);
+    }
+    body.dark-mode .btn-primary {
+      background: hsl(200, 95%, 50%);
+      border-color: hsl(200, 95%, 50%);
+      color: #ffffff !important;
+    }
+    body.dark-mode .btn-primary:hover {
+      background: hsl(200, 95%, 60%);
+      border-color: hsl(200, 95%, 60%);
+    }
+    body.dark-mode .btn-outline {
+      border-color: hsl(200, 95%, 65%);
+      color: hsl(200, 95%, 65%) !important;
+    }
+    body.dark-mode .btn-outline:hover {
+      background: hsl(200, 95%, 50%);
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Hero Section -->
+  <section class="services-hero">
+    <div class="services-hero-container">
+      <span style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.85rem; font-weight:600; color:var(--accent); display:block; margin-bottom:0.8rem;">School & Teacher Services</span>
+      <h1>Bespoke Educational Services</h1>
+      <p>Support your classroom, school, or district with custom stamp printing, textbook copying, laminating, and student penmanship workshops.</p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="services-grid">
+    <!-- Service 1: Custom Stamps -->
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-signature"></i></div>
+      <h2>Classroom Custom Stamps</h2>
+      <p>Design personalized grading stamps, assignment labels, or teacher signature stamps to streamline classroom paperwork and motivate students with custom ink.</p>
+      <a href="bulk-pricing.html" class="service-btn">Order Stamps <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Service 2: School Printing & Lamination -->
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-print"></i></div>
+      <h2>School Printing & Lamination</h2>
+      <p>High-volume workbook copying, cardstock flashcard printing, colored subject banner printing, and thermal laminating services to keep teaching aids clean, safe, and reusable.</p>
+      <a href="contact.html" class="service-btn">Get a Quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Service 3: Workshops -->
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+      <h2>Cursive & Handwriting</h2>
+      <p>Improve student penmanship and hand posture. We host custom calligraphy, script lessons, and introductory fountain pen classes for secondary students.</p>
+      <a href="contact.html" class="service-btn">View Schedules <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Section 1: Service Workflow -->
+  <section class="workflow-section" id="serviceWorkflow">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Workflow</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Our Bespoke Process</h2>
+      <p style="color:var(--text-secondary);">How we craft your personalized stationery products and setup institutional branding orders.</p>
+    </div>
+    
+    <div class="workflow-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Consult & Design</h3>
+        <p>Submit initial vectors, crests, or wording requirements. We align on layout sizing, nib configurations, and materials.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Proofing & Setup</h3>
+        <p>Our studio creates digital mockup proofs. For letterpress or debossing orders, we forge the magnesium custom stamp plates.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Artisan Crafting</h3>
+        <p>Your journals and pens are hand-fed through letterpress or debossing machines and tuned inside our NY Penmanship Studio.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>QC & Delivery</h3>
+        <p>Every page is verified for fiber alignment, and pens are dip-tested before being gift-wrapped and delivered to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Custom Embossing & Hot-Stamping Pricing -->
+  <section class="pricing-section" id="embossingPricing">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Catalog Studio</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Personalization Studio Rates</h2>
+      <p style="color:var(--text-secondary);">Select the perfect level of personalization for your notebooks, binders, or executive pens.</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <!-- Tier 1 -->
+      <div class="pricing-card">
+        <span style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-secondary);">Monogramming</span>
+        <h3>Initials Stamping</h3>
+        <div class="price-value">$15.00</div>
+        <p>Hot-stamped engraving of up to 4 characters on the cover or pen clip.</p>
+        <ul class="price-features">
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> Gold, Silver, or Blind Deboss</li>
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> Roman or Script Typefaces</li>
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> 24-Hour Studio Lead Time</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="padding:0.6rem 1.8rem; border-radius:30px;">Add Monogram</a>
+      </div>
+      
+      <!-- Tier 2 -->
+      <div class="pricing-card" style="border-color:var(--accent); position:relative;">
+        <span style="position:absolute; top:1rem; background:var(--accent); color:var(--accent-text); font-size:0.7rem; font-weight:600; padding:0.2rem 0.8rem; border-radius:20px; text-transform:uppercase;">Best Seller</span>
+        <span style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-secondary); margin-top:1rem;">Bespoke Plate</span>
+        <h3>Custom Crest </h3>
+        <div class="price-value">$45.00</div>
+        <p>Bespoke magnesium stamp plate forged from your vector file or crest drawing.</p>
+        <ul class="price-features">
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> Lifetime stamp plate archiving</li>
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> Up to 3" x 3" size cover stamp</li>
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> 3-Day Studio Lead Time</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="padding:0.6rem 1.8rem; border-radius:30px;">Forge Stamp Plate</a>
+      </div>
+      
+      <!-- Tier 3 -->
+      <div class="pricing-card">
+        <span style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-secondary);">Premium Press</span>
+        <h3>Full Page Letterpress</h3>
+        <div class="price-value">$85.00</div>
+        <p>Traditional heavy letterpress printing on the custom notebook flyleaf or cover.</p>
+        <ul class="price-features">
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> Hand-fed letterpress print</li>
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> Oil-based high density inks</li>
+          <li><i class="fas fa-check" style="color:var(--accent); margin-right:0.4rem;"></i> 5-Day Studio Lead Time</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="padding:0.6rem 1.8rem; border-radius:30px;">Request Letterpress</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Calligraphy & Penmanship Workshop Schedule -->
+  <section class="schedule-section" id="classSchedule">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Learning</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Upcoming Penmanship Classes</h2>
+      <p style="color:var(--text-secondary);">Hone your script skills under the tutoring of Julian Sterling and visiting calligraphy masters.</p>
+    </div>
+    
+    <div class="schedule-list">
+      <!-- Row 1 -->
+      <div class="schedule-row">
+        <div class="schedule-date">Aug 12, 2026</div>
+        <div style="text-align: left;">
+          <h3 style="font-family:'Playfair Display', serif; font-size:1.25rem; color:var(--text-primary);">Foundational Cursive & Hand Posture</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.3rem;">Focusing on muscle memory, pencil/nib grip, and letter connections. Best for students and beginners.</p>
+        </div>
+        <div>
+          <a href="contact.html" class="btn btn-primary" style="padding:0.5rem 1.5rem; border-radius:30px; font-size:0.85rem;">Reserve Seat</a>
+        </div>
+      </div>
+      
+      <!-- Row 2 -->
+      <div class="schedule-row">
+        <div class="schedule-date">Sep 05, 2026</div>
+        <div style="text-align: left;">
+          <h3 style="font-family:'Playfair Display', serif; font-size:1.25rem; color:var(--text-primary);">Copperplate Calligraphy & Ink Mixing</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.3rem;">Mastering high-contrast shaded script, pressure control, oblique nib holder angles, and metallic ink preparation.</p>
+        </div>
+        <div>
+          <a href="contact.html" class="btn btn-primary" style="padding:0.5rem 1.5rem; border-radius:30px; font-size:0.85rem;">Reserve Seat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: School District Custom Printing Calculator -->
+  <section class="calculator-section" id="printCalculator">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Cost Estimator</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Bespoke Printing Cost Estimator</h2>
+      <p style="color:var(--text-secondary);">Calculate a quick, live cost estimate for customized classroom workbooks and school folders.</p>
+    </div>
+    
+    <div class="calc-container">
+      <div class="calc-form">
+        <div class="form-group">
+          <label for="paperSelect">Paper Medium Grade</label>
+          <select id="paperSelect">
+            <option value="0.05">Standard Recycled Sheets (80 GSM) - $0.05 / page</option>
+            <option value="0.10">Smooth Ivory Pressed (100 GSM) - $0.10 / page</option>
+            <option value="0.18">Linen-Cotton Mix Correspondence (120 GSM) - $0.18 / page</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="pagesInput">Total Pages per Booklet</label>
+          <input type="number" id="pagesInput" value="50" min="10" max="300">
+        </div>
+        
+        <div class="form-group">
+          <label for="qtyInput">Total Copy Quantity</label>
+          <input type="number" id="qtyInput" value="100" min="10" max="5000">
+        </div>
+        
+        <div class="calc-result-box">
+          <span style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-secondary); display:block; margin-bottom:0.4rem;">Estimated Total Printing Cost:</span>
+          <h3 id="calcEstimateText" style="font-size: 2.2rem; font-weight: 700; color: var(--accent);">$350.00</h3>
+          <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.4rem;">*Includes basic binding. Bulk discounts apply for school district purchases over 500 units.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Corporate & School Branding Consultations -->
+  <section class="branding-section" id="corporateBranding">
+    <div class="branding-container">
+      <div class="promo-content">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Bespoke Branding</span>
+        <h2>Institutional Branding & Corporate Gifts</h2>
+        <p>Elevate your school, university department, or business branding. We offer bulk customized runs of leather journals debossed with your crest, and premium fountain pens engraved with your institution's name. Gift packages are completed with customized wax seal stamps matching your logo, creating a high-grade heritage presentation.</p>
+        <a href="bulk-pricing.html" class="btn btn-primary" style="padding: 0.7rem 1.8rem; border-radius:30px;"><i class="fas fa-school"></i> Explore Bulk Curation</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/corporate_branding.png" alt="Custom Embossed Stationery Branding Samples" style="width: 100%; border-radius: 20px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Services FAQs -->
+  <section class="services-faq" id="servicesFaq">
+    <div class="faq-container" style="max-width:1200px; text-align:center; display:block;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">FAQ Desk</span>
+      <h2>Service FAQ</h2>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 2.5rem auto;">Common questions regarding vector logo formats, customization lead times, and workshop registrations.</p>
+      
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What file formats do you accept for custom stamping plates?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>We accept high-resolution vector formats including .SVG, .PDF, .EPS, or .AI. Our graphic designers can also assist in trace drawing scanned paper crest drawings for a setup fee.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Is there a minimum order quantity for school workbook printing?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Our school printing and laminating services have a low minimum order requirement of 10 copies per custom curriculum layout booklet to support smaller classes and seminars.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I reschedule a reserved workshop seat?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. You can reschedule your penmanship or cursive workshop seat to any subsequent date up to 48 hours prior to class start time by contacting our support team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+        }
+      });
+
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'services.html' && href === 'services.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+      // Interactive Print Estimator
+      const paperSelect = document.getElementById('paperSelect');
+      const pagesInput = document.getElementById('pagesInput');
+      const qtyInput = document.getElementById('qtyInput');
+      const calcEstimateText = document.getElementById('calcEstimateText');
+
+      function calculatePrintEstimate() {
+        if (!paperSelect || !pagesInput || !qtyInput || !calcEstimateText) return;
+        const pagePrice = parseFloat(paperSelect.value);
+        const pages = parseInt(pagesInput.value) || 0;
+        const qty = parseInt(qtyInput.value) || 0;
+
+        let total = pagePrice * pages * qty;
+        
+        // Basic binding/setup base fee
+        let setupFee = 100;
+        if (qty > 100) setupFee = 150;
+        if (qty > 500) setupFee = 250;
+        
+        total += setupFee;
+        
+        // Quantity discount percentages
+        let discount = 0;
+        if (qty >= 200) discount = 0.05; // 5% discount
+        if (qty >= 500) discount = 0.10; // 10% discount
+        if (qty >= 1000) discount = 0.15; // 15% discount
+        
+        total = total * (1 - discount);
+
+        calcEstimateText.textContent = `$${total.toFixed(2)}`;
+      }
+
+      if (paperSelect && pagesInput && qtyInput) {
+        paperSelect.addEventListener('change', calculatePrintEstimate);
+        pagesInput.addEventListener('input', calculatePrintEstimate);
+        qtyInput.addEventListener('input', calculatePrintEstimate);
+        // Run once on load
+        calculatePrintEstimate();
+      }
+
+      // Services FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          faqItems.forEach(i => i.classList.remove('active'));
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quill | Editorial Lookbook & Inspiration</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Home 2 specific premium editorial styling */
+    .hero-editorial {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(30, 26, 23, 0.55), rgba(30, 26, 23, 0.6)), url('images/home2_hero_bg.png') no-repeat center center / cover;
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-editorial-container {
+      max-width: 900px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .hero-editorial h1 {
+      font-size: 4rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .hero-editorial p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    
+    /* Masonry grid showcase */
+    .masonry-section {
+      padding: 5rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+    .masonry-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .masonry-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(44, 34, 24, 0.08);
+      border-color: var(--accent);
+    }
+    .masonry-img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .masonry-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .masonry-item:hover .masonry-img-wrapper img {
+      transform: scale(1.04);
+    }
+    .masonry-content {
+      padding: 2rem;
+    }
+    .masonry-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+    .masonry-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .masonry-item p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .read-more-link {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .read-more-link:hover {
+      color: var(--accent);
+    }
+    
+    /* Reversing layout for alternating sections using grid order */
+    .hero-container.reverse > div:first-of-type {
+      order: 2;
+    }
+    .hero-container.reverse > .hero-img-wrapper {
+      order: 1;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-container.reverse > div:first-of-type {
+        order: 1;
+      }
+      .hero-container.reverse > .hero-img-wrapper {
+        order: 2;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .masonry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.8rem;
+      }
+      .hero-editorial h1 {
+        font-size: 3rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .masonry-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .hero-editorial h1 {
+        font-size: 2.4rem;
+      }
+    }
+    
+    /* Dark Mode readability overrides for accent texts */
+    body.dark-mode .masonry-tag {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .read-more-link:hover {
+      color: hsl(200, 95%, 65%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Editorial Section -->
+  <section class="hero-editorial">
+    <div class="hero-editorial-container">
+      <p style="text-transform:uppercase; letter-spacing:0.2em; font-size:0.85rem; font-weight:600; color:var(--accent); margin-bottom:1rem;">Artisan Lookbook & Classroom Resources</p>
+      <h1>A Bright Pathway to Classrooms & Creativity</h1>
+      <p>A lookbook curated for students, educators, and artists. Immerse yourself in workspace organization, interactive checklist guides, teacher resources, and workshop highlights from the desk of Quill.</p>
+      <a href="products.html" class="btn btn-primary" style="padding: 0.7rem 2rem; border-radius: 30px;"><i class="fas fa-compass"></i> Explore Lookbook Catalog</a>
+    </div>
+  </section>
+
+  <!-- Section: Editorial Lookbook Showcase (Masonry style) -->
+  <section class="masonry-section" id="lookbookGallery">
+    <div style="text-align: center; margin-bottom: 3.5rem;">
+      <span style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Visual Inspiration</span>
+      <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--text-primary);">Quill Editorial Lookbook</h2>
+    </div>
+    
+    <div class="masonry-grid">
+      <!-- Lookbook Item 1 -->
+      <div class="masonry-item">
+        <div class="masonry-img-wrapper" style="aspect-ratio: 4/5;">
+          <img src="images/fountain_pen.png" alt="The Art of Slow Writing">
+        </div>
+        <div class="masonry-content">
+          <span class="masonry-tag">Artisan Spotlight</span>
+          <h3>The Art of Slow Writing</h3>
+          <p>Explore the revival of classic cursive penmanship and learn why selecting premium cotton paper influences focus and cognitive clarity in a digital era.</p>
+          <a href="about.html" class="read-more-link">Read Story <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+        </div>
+      </div>
+      
+      <!-- Lookbook Item 2 -->
+      <div class="masonry-item">
+        <div class="masonry-img-wrapper" style="aspect-ratio: 4/5;">
+          <img src="images/leather_journal.png" alt="Vegetable-Tanned Heritage">
+        </div>
+        <div class="masonry-content">
+          <span class="masonry-tag">Behind the Craft</span>
+          <h3>Vegetable-Tanned</h3>
+          <p>A deep dive into the hand-stitching processes, organic vegetable extracts, and traditional tanning recipes used to forge our premium notebook covers.</p>
+          <a href="about.html" class="read-more-link">Explore Craft <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+        </div>
+      </div>
+      
+      <!-- Lookbook Item 3 -->
+      <div class="masonry-item">
+        <div class="masonry-img-wrapper" style="aspect-ratio: 4/5;">
+          <img src="images/desk_organizer.png" alt="The Organized Desk Aesthetic">
+        </div>
+        <div class="masonry-content">
+          <span class="masonry-tag">Inspiration</span>
+          <h3>The Organized Desk</h3>
+          <p>Practical design guides for curating a minimalist desktop setup. Maximize focus with modular trays, pastel planners, and luxury desk protective accessories.</p>
+          <a href="collections.html" class="read-more-link">View Gallery <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Calligraphy & Penmanship Workshops -->
+  <section class="featured-section" id="workshopsSection" style="background: var(--bg-surface); padding: 5rem 2rem; border-bottom: 1px solid var(--border);">
+    <div class="hero-container" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+      <div style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Traditional Penmanship</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Penmanship Masterclasses & Cursive Lessons</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">Preserve the elegant craft of script. We offer calligraphy masterclasses, standard handwriting lessons, and high school cursive training workshops. Learn how to optimize ninja flow, hand alignment, and pressure strokes to develop your personal writing style.</p>
+        <a href="contact.html" class="btn btn-secondary">Reserve Workshop Spot</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 16px;">
+        <img src="images/rose_gold_pen.png" alt="Calligraphy Handwriting Class Pen Detail" style="width: 100%; border-radius: 16px; display: block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Creative Art & Craft Studio Corner -->
+  <section class="featured-section" id="artCornerSection" style="padding: 5rem 2rem; border-bottom: 1px solid var(--border);">
+    <div class="hero-container reverse" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+      <div style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Studio Mediums</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Sketching Mediums & Fine Canvas Papers</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">From drawing studies to heavy acrylic palettes, quality paper alters everything. Our art section carries cold-pressed cotton canvas papers, dual-grain sketching pads, and woodless charcoal sets designed to sustain heavy layering, scraping, and ink washing.</p>
+        <a href="products.html" class="btn btn-secondary">Explore Art Supplies</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 16px;">
+        <img src="images/writing_papers.png" alt="Premium Sketching Paper Pads" style="width: 100%; border-radius: 16px; display: block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Classroom Grade-Level Checklist -->
+  <section class="featured-section" id="checklistSection" style="background: var(--bg-surface); padding: 5rem 2rem; border-bottom: 1px solid var(--border);">
+    <div class="hero-container" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+      <div style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Structured School Start</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Classroom Supply Checklist</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">Tick off school supplies as you find them! Select your student's division to view a tailored checkout checklist. Ensure they head to the classroom fully equipped with notebooks, rulers, folders, and sketching materials.</p>
+        
+        <!-- Interactive Checkboxes (HTML-only/CSS working checklist) -->
+        <div style="background:var(--bg-body); border:1px solid var(--border); border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+          <label style="display:flex; align-items:center; gap:0.8rem; font-size:0.95rem; cursor:pointer; color:var(--text-primary);">
+            <input type="checkbox" checked style="width:18px; height:18px; accent-color:var(--accent);">
+            <span>College-Ruled Notebooks (Set of 3)</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:0.8rem; font-size:0.95rem; cursor:pointer; color:var(--text-primary);">
+            <input type="checkbox" checked style="width:18px; height:18px; accent-color:var(--accent);">
+            <span>Vibrant Dual-Tip Highlighter Set</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:0.8rem; font-size:0.95rem; cursor:pointer; color:var(--text-primary);">
+            <input type="checkbox" style="width:18px; height:18px; accent-color:var(--accent);">
+            <span>Stainless Steel Precision Scissors (8")</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:0.8rem; font-size:0.95rem; cursor:pointer; color:var(--text-primary);">
+            <input type="checkbox" style="width:18px; height:18px; accent-color:var(--accent);">
+            <span>Heavy-Duty Expandable Portfolio Folder</span>
+          </label>
+        </div>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 16px;">
+        <img src="images/luxury_stationery_hero.png" alt="Classroom Supplies Organization Checklist" style="width: 100%; border-radius: 16px; display: block;">
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section" id="teacherSection" style="padding: 5rem 2rem; border-bottom: 1px solid var(--border);">
+    <div class="hero-container reverse" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+      <div style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Educator Rewards</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Teacher Reward Kits & Custom Class Stamps</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">Turn grading into a delightful classroom ritual. We offer custom rubber stamps, brass sealing kits, and grading pens designed to motivate and reward students. Teachers can design custom crests, initials, or grading comments to stamp directly onto outstanding assignments.</p>
+        <a href="services.html" class="btn btn-primary">Customize Teacher Stamps <i class="fas fa-signature" style="margin-left:0.4rem;"></i></a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 16px;">
+        <img src="images/wax_seal_kit.png" alt="Teacher Reward Custom Stamps and Seals" style="width: 100%; border-radius: 16px; display: block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Eco-Friendly Supplies & Green Campus Initiative -->
+  <section class="featured-section" id="greenInitiativeSection" style="background: var(--bg-surface); padding: 5rem 2rem;">
+    <div class="hero-container" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+      <div style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Green Education</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Sustainability on Campus: Eco supplies</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">Learning shouldn't compromise the planet. Quill is dedicated to providing green scholar solutions. Our organic supplies range features plantable seed pencils, non-toxic cornstarch adhesive glue, recycled post-consumer fiber folders, and refillable pen cartridge programs to minimize single-use plastics.</p>
+        <a href="about.html" class="btn btn-primary">Our Eco Commitment</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 16px;">
+        <img src="images/vintage_letterbox.png" alt="Recycled Paper Notebooks and Eco Supplies" style="width: 100%; border-radius: 16px; display: block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Quill Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'home2.html' && href === '#'))) {
+          if (href === '#') {
+            if (currentPath === 'index.html' || currentPath === 'home2.html') {
+              link.classList.add('active');
+            }
+          } else {
+            link.classList.add('active');
+          }
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Brands | Aura Paper Partner Brands</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Central Stylesheet -->
+  <link rel="stylesheet" href="responsive.css?v=3">
+  <style>
+    /* Brands Page Specific styling */
+    .brands-hero {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(30, 26, 23, 0.55), rgba(30, 26, 23, 0.6)), url('images/brands_hero_bg.png') no-repeat center center / cover;
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brands-hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .brands-hero h1 {
+      font-size: 4rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .brands-hero p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.65;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .brands-hero span {
+      color: var(--accent-light) !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    
+    /* 1. Brand Partnership Standards */
+    .standards-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .standard-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .standard-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .standard-card i {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .standard-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .standard-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    /* 2. Brand Heritage Timeline */
+    .timeline-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-container {
+      max-width: 800px;
+      margin: 3.5rem auto 0 auto;
+      position: relative;
+      padding-left: 3rem;
+    }
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -43px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .timeline-item:hover::before {
+      transform: scale(1.2);
+      background: var(--link-hover);
+    }
+    .timeline-year {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .timeline-content h3 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-content p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    /* 3. Brand Comparison Guide */
+    .comparison-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-responsive {
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th {
+      background: var(--bg-surface);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    .comparison-table td {
+      color: var(--text-secondary);
+    }
+    .comparison-table .brand-col {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* 4. Institutional Co-Branding */
+    .cobranding-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cobranding-container {
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    
+    /* 5. Brand Matcher Quiz */
+    .matcher-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-matcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .matcher-option {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .matcher-option:hover, .matcher-option.active {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .matcher-option i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1.8rem;
+    }
+    .matcher-option h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .matcher-option p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .matcher-results-box {
+      max-width: 800px;
+      margin: 3rem auto 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      display: none;
+      text-align: center;
+    }
+    .matcher-results-box.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    .match-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0.8rem 0;
+    }
+    
+    /* 6. Brand FAQs */
+    .brands-faq {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+    }
+    .faq-container {
+      max-width: 900px;
+      margin: 3rem auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-body);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .faq-question {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      color: var(--text-primary);
+    }
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-answer {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      max-height: 200px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    /* Global Button Styles to Page */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.8rem !important;
+      border-radius: 30px !important;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      outline: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text) !important;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+    }
+    
+    /* Dark Mode overrides */
+    body.dark-mode .matcher-option i {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .timeline-year {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .standard-card i {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .match-brand-name {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .btn-primary {
+      background: hsl(200, 95%, 50%);
+      border-color: hsl(200, 95%, 50%);
+      color: #ffffff !important;
+    }
+    body.dark-mode .btn-primary:hover {
+      background: hsl(200, 95%, 60%);
+      border-color: hsl(200, 95%, 60%);
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 992px) {
+      .standards-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .brand-matcher-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .cobranding-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+    
+    .brands-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+    }
+    
+    .brand-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    .brand-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(44, 34, 24, 0.06);
+      border-color: var(--accent);
+    }
+    .brand-image-wrapper {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--border);
+    }
+    .brand-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .brand-item:hover .brand-image-wrapper img {
+      transform: scale(1.04);
+    }
+    
+    .brand-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .brand-icon-logo {
+      background: var(--accent-light);
+      color: var(--accent);
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .brand-logo-name {
+      font-size: 1.6rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .brand-origin {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .brand-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    .brand-link {
+      align-self: flex-start;
+      text-decoration: none;
+      color: var(--accent-text);
+      background: var(--accent);
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .brand-link:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+      transform: translateY(-2px);
+      color: var(--accent-text);
+    }
+    
+    @media (max-width: 768px) {
+      .brands-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .brands-hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+        <span class="logo-text">Quill</span>
+      </a>
+      
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#" class="nav-link dropdown-toggle" id="homeDropdownToggle" aria-expanded="false">
+              Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+            </a>
+            <div class="dropdown-menu" id="homeDropdownMenu">
+              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
+              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="collections.html" class="nav-link">Collections</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="bulk-pricing.html" class="nav-link">Bulk Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="action-buttons">
+          
+          <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+          <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
+        <i class="fas fa-exchange-alt"></i>
+      </button>
+          <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Brands Hero Section -->
+  <section class="brands-hero">
+    <div class="brands-hero-container">
+      <span style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.85rem; font-weight:600; color:var(--accent); display:block; margin-bottom:0.8rem;">World Class Curations</span>
+      <h1>Featured Global Brands</h1>
+      <p>We partner with the world's most prestigious paper mills and writing manufacturers. Explore artisan brands that share our devotion to detail and quality.</p>
+    </div>
+  </section>
+
+  <!-- Brands List Grid -->
+  <section class="brands-section">
+    <div class="brands-grid">
+      <!-- Brand 1: Moleskine -->
+      <div class="brand-item">
+        <div class="brand-image-wrapper">
+          <img src="images/navy_journal.png" alt="Moleskine Notebooks">
+        </div>
+        <div class="brand-logo-container">
+          <div class="brand-icon-logo">M</div>
+          <div>
+            <h2 class="brand-logo-name">Moleskine</h2>
+            <span class="brand-origin">Milan, Italy</span>
+          </div>
+        </div>
+        <p class="brand-desc">The legendary notebook used by artists, writers, and thinkers of the past two centuries. Designed for travel, sketching, and daily journaling, featuring their classic rounded corners and elastic closure band.</p>
+        <a href="products.html" class="brand-link">Shop Moleskine <i class="fas fa-chevron-right"></i></a>
+      </div>
+ 
+      <!-- Brand 2: Lamy -->
+      <div class="brand-item">
+        <div class="brand-image-wrapper">
+          <img src="images/rose_gold_pen.png" alt="Lamy Writing Instruments">
+        </div>
+        <div class="brand-logo-container">
+          <div class="brand-icon-logo">L</div>
+          <div>
+            <h2 class="brand-logo-name">Lamy</h2>
+            <span class="brand-origin">Heidelberg, Germany</span>
+          </div>
+        </div>
+        <p class="brand-desc">Renowned for Bauhaus-inspired design, ergonomic grips, and precision-forged steel and gold nibs. From the classic Lamy Safari to the premium Lamy 2000, these fountain pens are engineered for perfect writing performance.</p>
+        <a href="products.html?cat=pens" class="brand-link">Shop Lamy <i class="fas fa-chevron-right"></i></a>
+      </div>
+ 
+      <!-- Brand 3: Rhodia -->
+      <div class="brand-item">
+        <div class="brand-image-wrapper">
+          <img src="images/writing_papers.png" alt="Rhodia Vellum Pads">
+        </div>
+        <div class="brand-logo-container">
+          <div class="brand-icon-logo">R</div>
+          <div>
+            <h2 class="brand-logo-name">Rhodia</h2>
+            <span class="brand-origin">Alsace, France</span>
+          </div>
+        </div>
+        <p class="brand-desc">Renowned for their iconic orange-and-black covers and exceptionally smooth, high-grade vellum paper. Rhodia pads are a staple for designers, calligraphers, and writers seeking crisp, bleed-resistant lines.</p>
+        <a href="products.html?cat=papers" class="brand-link">Shop Rhodia <i class="fas fa-chevron-right"></i></a>
+      </div>
+ 
+      <!-- Brand 4: Leuchtturm1917 -->
+      <div class="brand-item">
+        <div class="brand-image-wrapper">
+          <img src="images/leather_journal.png" alt="Leuchtturm1917 Notebooks">
+        </div>
+        <div class="brand-logo-container">
+          <div class="brand-icon-logo">L</div>
+          <div>
+            <h2 class="brand-logo-name">Leuchtturm1917</h2>
+            <span class="brand-origin">Hamburg, Germany</span>
+          </div>
+        </div>
+        <p class="brand-desc">Known for their motto "Details Make the Difference." Offering numbered pages, blank tables of contents, dual ribbon bookmarks, and premium ink-proof paper. Ideal for bullet journaling and archives.</p>
+        <a href="products.html?cat=journals" class="brand-link">Shop Leuchtturm1917 <i class="fas fa-chevron-right"></i></a>
+      </div>
+    </div>
+  </section>
+  <!-- Section 1: Brand Partnership Standards -->
+  <section class="standards-section" id="curationStandards">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Curation Standards</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Our Curation Standards</h2>
+      <p style="color:var(--text-secondary);">We only curate products that satisfy three critical performance thresholds.</p>
+    </div>
+    
+    <div class="standards-grid">
+      <div class="standard-card">
+        <i class="fas fa-feather"></i>
+        <h3>Acid-Free Longevity</h3>
+        <p>Paper must be pH-neutral (acid-free) to prevent yellowing or deterioration over decades. Archive-ready quality only.</p>
+      </div>
+      <div class="standard-card">
+        <i class="fas fa-droplet-slash"></i>
+        <h3>Zero Bleed Guarantee</h3>
+        <p>Tested with heavy wet ink fountain pens (up to 1.5mm calligraphy nibs) to ensure zero feathering and zero bleed-through.</p>
+      </div>
+      <div class="standard-card">
+        <i class="fas fa-tree"></i>
+        <h3>FSC Certified Forests</h3>
+        <p>All pulp materials are sourced from responsibly managed forests certified by the Forest Stewardship Council (FSC).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Brand Heritage Timeline -->
+  <section class="timeline-section" id="brandTimeline">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Historical Curation</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Artisan Heritage Timeline</h2>
+      <p style="color:var(--text-secondary);">Key historical milestones of our partner mills and design houses.</p>
+    </div>
+    
+    <div class="timeline-container">
+      <!-- Item 1 -->
+      <div class="timeline-item">
+        <span class="timeline-year">1934</span>
+        <div class="timeline-content">
+          <h3>The Birth of Rhodia</h3>
+          <p>Founded in Lyon, France, by the Verilhac brothers. The orange stapled notepad quickly became the standard helper for engineers and architects.</p>
+        </div>
+      </div>
+      
+      <!-- Item 2 -->
+      <div class="timeline-item">
+        <span class="timeline-year">1980</span>
+        <div class="timeline-content">
+          <h3>Lamy Safari Revolution</h3>
+          <p>Heidelberg designers launch the Safari, establishing a new world standard in ergonomic ABS writing instruments for students.</p>
+        </div>
+      </div>
+      
+      <!-- Item 3 -->
+      <div class="timeline-item">
+        <span class="timeline-year">1997</span>
+        <div class="timeline-content">
+          <h3>Moleskine Revival</h3>
+          <p>A Milanese publisher officially registers the Moleskine name, recreating the simple black cover notebook used by Hemingway and Chatwin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Brand Comparison Guide -->
+  <section class="comparison-section" id="comparisonGuide">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Selection Matrix</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Brand Comparison Matrix</h2>
+      <p style="color:var(--text-secondary);">Quick comparison to help you find the right brand for your writing style.</p>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Brand</th>
+            <th>Paper Density</th>
+            <th>Ink Absorption</th>
+            <th>Primary Binding Style</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="brand-col">Moleskine</td>
+            <td>70 GSM - Acid-free</td>
+            <td>Medium (Mild ghosting)</td>
+            <td>Smyth-Sewn Hard/Soft</td>
+            <td>Pencil Sketching & Travel Notes</td>
+          </tr>
+          <tr>
+            <td class="brand-col">Rhodia</td>
+            <td>80 - 90 GSM Vellum</td>
+            <td>Excellent (Zero bleed)</td>
+            <td>Stapled / Wirebound</td>
+            <td>Calligraphy & Fine Writing</td>
+          </tr>
+          <tr>
+            <td class="brand-col">Leuchtturm1917</td>
+            <td>80 - 120 GSM Ink-proof</td>
+            <td>High (Fountain Pen Safe)</td>
+            <td>Thread-Bound Lay Flat</td>
+            <td>Bullet Journaling & Archives</td>
+          </tr>
+          <tr>
+            <td class="brand-col">Lamy</td>
+            <td>N/A (Writing Instruments)</td>
+            <td>N/A (Steel/Gold Nibs)</td>
+            <td>Clip / Cap Mechanisms</td>
+            <td>Daily Cursive & Professional Gifting</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 4: Institutional Co-Branding -->
+  <section class="cobranding-section" id="brandCobranding">
+    <div class="cobranding-container">
+      <div class="promo-content" style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Co-Branding Options</span>
+        <h2>Institutional Co-Branding Partnerships</h2>
+        <p>Align your brand with world-class quality. Through our official partnerships, we offer bulk custom co-branding options for Leuchtturm1917, Rhodia, and Moleskine notebooks. Emboss your university crest, school shield, or business logo alongside the iconic partner brand name, complete with matching writing accessories.</p>
+        <a href="bulk-pricing.html" class="btn btn-primary" style="padding: 0.7rem 1.8rem; border-radius:30px;"><i class="fas fa-handshake"></i> Launch Custom Request</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/brand_cobranding.png" alt="Institutional Custom Co-branded Notebooks" style="width:100%; border-radius: 20px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Brand Matcher Quiz -->
+  <section class="matcher-section" id="brandMatcher">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Curation Matcher</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary);">Find Your Brand Match</h2>
+      <p style="color:var(--text-secondary);">Click on your creative archetype below to discover which stationery partner fits you best.</p>
+    </div>
+    
+    <div class="brand-matcher-grid">
+      <!-- Option 1 -->
+      <div class="matcher-option" data-match="bullet">
+        <i class="fas fa-list-check"></i>
+        <h3>The Bullet Journaler</h3>
+        <p>You need numbered pages, blank tables of contents, dual ribbon markers, and thick paper for colorful marker spreads.</p>
+      </div>
+      
+      <!-- Option 2 -->
+      <div class="matcher-option" data-match="artist">
+        <i class="fas fa-pen-nib"></i>
+        <h3>The Fountain Pen</h3>
+        <p>You prioritize satin-smooth paper, rapid ink capillary absorption, and zero feathering for fine calligraphy writing.</p>
+      </div>
+      
+      <!-- Option 3 -->
+      <div class="matcher-option" data-match="sketcher">
+        <i class="fas fa-compass-drafting"></i>
+        <h3>The Pocket Sketcher</h3>
+        <p>You need lightweight, durable covers that travel anywhere, expandable folders, and acid-free vellum sheets.</p>
+      </div>
+    </div>
+    
+    <!-- Result box -->
+    <div class="matcher-results-box" id="matchRes_bullet">
+      <span style="text-transform:uppercase; letter-spacing:0.1em; font-size:0.8rem; color:var(--text-secondary);">Your Perfect Match:</span>
+      <h3 class="match-brand-name">Leuchtturm1917</h3>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 1.5rem auto;">Leuchtturm1917's ink-proof 80-120 GSM paper, index fields, and double-page trackers are perfect for bullet journal setups.</p>
+      <a href="products.html?cat=journals" class="btn btn-primary" style="padding:0.6rem 1.5rem; border-radius:30px; font-size:0.85rem;">View Leuchtturm1917 Catalog</a>
+    </div>
+    
+    <div class="matcher-results-box" id="matchRes_artist">
+      <span style="text-transform:uppercase; letter-spacing:0.1em; font-size:0.8rem; color:var(--text-secondary);">Your Perfect Match:</span>
+      <h3 class="match-brand-name">Rhodia & Lamy</h3>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 1.5rem auto;">Combine Rhodia's smooth vellum sheets with Lamy's precision-tuned steel nib feeds for an outstanding cursive writing experience.</p>
+      <a href="products.html?cat=pens" class="btn btn-primary" style="padding:0.6rem 1.5rem; border-radius:30px; font-size:0.85rem;">View Writing Catalog</a>
+    </div>
+    
+    <div class="matcher-results-box" id="matchRes_sketcher">
+      <span style="text-transform:uppercase; letter-spacing:0.1em; font-size:0.8rem; color:var(--text-secondary);">Your Perfect Match:</span>
+      <h3 class="match-brand-name">Moleskine</h3>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 1.5rem auto;">Moleskine's iconic round corners and pocket-sized hardcovers are the ultimate travel sketchpad companions.</p>
+      <a href="products.html" class="btn btn-primary" style="padding:0.6rem 1.5rem; border-radius:30px; font-size:0.85rem;">View Moleskine Catalog</a>
+    </div>
+  </section>
+
+  <!-- Section 6: Brand FAQs -->
+  <section class="brands-faq" id="brandsFaq">
+    <div class="faq-container" style="max-width:1200px; text-align:center; display:block;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">FAQ Desk</span>
+      <h2>Brand Curation FAQ</h2>
+      <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 2.5rem auto;">Common questions regarding brand authenticities, warranty claims, and shipping locations.</p>
+      
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are all partner brand notebooks genuine imports?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. Aura Paper is an official authorized dealer for Moleskine, Rhodia, Lamy, and Leuchtturm1917. All items are imported directly from European mills and design offices.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do Lamy fountain pens include factory warranty?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, all Lamy writing instruments sold through Aura Paper carry the manufacturer's limited lifetime warranty against design defects and raw material failures.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I customize the flyleaf of partner notebooks in bulk?</span>
+            <i class="fas fa-chevron-down faq-icon" style="font-size:0.8rem;"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. We can customize the covers and flyleaves of Moleskine, Rhodia, and Leuchtturm1917 journals for institutional co-branding orders over 50 units.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
+            <span class="logo-text">Quill</span>
+          </a>
+          <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+            <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
+            <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
+            <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+18005550190">+1 (800) 555-0190</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:support@aurapaper.com">support@aurapaper.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM EST</span>
+          </div>
+        </div>
+        <!-- Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p style="font-size:0.85rem; line-height:1.5;">Subscribe to receive exclusive access to new product releases, artisan stories, and calligraphy guides.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <i class="far fa-copyright"></i> <span id="currentYear"></span> Aura Paper Co. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div>
+          <a href="#" class="back-to-top-btn" id="backToTopBtn">
+            <i class="fas fa-arrow-up"></i> Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Scripts -->
+  <script>
+    (function() {
+      // DOM Elements
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const rtlToggleBtn = document.getElementById('rtlToggleBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
+
+      // Scroll event for styling sticky header on scroll
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainNavbar');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Menu Drawer Toggling
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+            document.body.classList.add('nav-open');
+          } else {
+            icon.className = 'fas fa-bars';
+            document.body.classList.remove('nav-open');
+          }
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          navMenu.classList.remove('active');
+          hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
+        }
+      });
+
+      // Home Dropdown for mobile screens (clicks instead of hover)
+      if (homeDropdownToggle && homeDropdownMenu) {
+        homeDropdownToggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = homeDropdownMenu.classList.toggle('show');
+            homeDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }
+
+      // Dark Mode Toggling & Preference Storage
+      const isDark = localStorage.getItem('darkMode') === 'enabled';
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        updateDarkButton(true);
+      } else {
+        updateDarkButton(false);
+      }
+
+      function updateDarkButton(darkActive) {
+        if (!darkModeToggle) return;
+        const icon = darkModeToggle.querySelector('i');
+        if (darkActive) {
+          icon.className = 'fas fa-sun';
+        } else {
+          icon.className = 'fas fa-moon';
+        }
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+          const nowDark = document.body.classList.toggle('dark-mode');
+          localStorage.setItem('darkMode', nowDark ? 'enabled' : 'disabled');
+          updateDarkButton(nowDark);
+        });
+      }
+
+      // RTL Toggling & Direction Settings
+      let isRTL = localStorage.getItem('rtlMode') === 'enabled';
+      function applyRTL(rtlActive) {
+        if (rtlActive) {
+          document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+        localStorage.setItem('rtlMode', rtlActive ? 'enabled' : 'disabled');
+      }
+      applyRTL(isRTL);
+
+      if (rtlToggleBtn) {
+        rtlToggleBtn.addEventListener('click', () => {
+          isRTL = !isRTL;
+          applyRTL(isRTL);
+        });
+      }
+
+      // Smooth Back to Top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Dynamic Copyright Year
+      if (currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Set active navigation states based on path
+      const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
+      document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && (href === currentPath || (currentPath === 'brands.html' && href === 'brands.html'))) {
+          link.classList.add('active');
+          const parentLi = link.closest('li');
+          if (parentLi) {
+            const toggle = parentLi.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active');
+          }
+        }
+      });
+      
+      // Brand Matcher Interactive Quiz
+      const matcherOptions = document.querySelectorAll('.matcher-option');
+      const matcherResults = document.querySelectorAll('.matcher-results-box');
+
+      matcherOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          matcherOptions.forEach(opt => opt.classList.remove('active'));
+          matcherResults.forEach(res => res.classList.remove('active'));
+
+          option.classList.add('active');
+          const matchVal = option.dataset.match;
+          const targetBox = document.getElementById(`matchRes_${matchVal}`);
+          if (targetBox) {
+            targetBox.classList.add('active');
+            targetBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      // Brands FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          faqItems.forEach(i => i.classList.remove('active'));
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
