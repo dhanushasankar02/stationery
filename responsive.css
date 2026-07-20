@@ -90,7 +90,6 @@ body {
   font-family: 'Outfit', 'Inter', sans-serif;
   background-color: var(--bg-body);
   color: var(--text-primary);
-  padding-top: 74px;
 }
 
 h1, h2, h3, h4, h5, h6, .brand-name {
@@ -101,7 +100,8 @@ h1, h2, h3, h4, h5, h6, .brand-name {
    NAVIGATION HEADER (STICKY NAVBAR)
    ========================================================================== */
 .navbar, #mainNavbar {
-  position: fixed;
+  position: -webkit-sticky;
+  position: sticky;
   top: 0;
   left: 0;
   width: 100%;
