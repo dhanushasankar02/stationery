@@ -1,5 +1,108 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
-  <!-- Brand logo: elegant quill with a sheet of paper or lines -->
-  <path d="M497.9 142.1l-48-48c-18.7-18.7-49.1-18.7-67.9 0l-45.3 45.3 115.9 115.9 45.3-45.3c18.7-18.8 18.7-49.2 0-67.9zM312.4 163.7L32 444V480h36l280.3-280.3-35.9-36zM56 424h18.3l193.3-193.3-18.3-18.3L56 405.7V424z" fill="#bfa15f"/>
-  <path d="M464 480c0 17.7-14.3 32-32 32H80c-17.7 0-32-14.3-32-32V256h48v176h320V128h-96V80h96c17.7 0 32 14.3 32 32v368z" fill="#2d3748" opacity="0.8"/>
+  <!-- Brand logo: elegant gold quill and paper circle hallmark -->
+  <defs>
+    <!-- Premium Metallic Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d5a7" />
+      <stop offset="30%" stop-color="#d4b26f" />
+      <stop offset="70%" stop-color="#bfa15f" />
+      <stop offset="100%" stop-color="#8c6f34" />
+    </linearGradient>
+    
+    <!-- Dark Navy/Slate Gradient for Nib Inlay -->
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3748" />
+      <stop offset="100%" stop-color="#1a202c" />
+    </linearGradient>
+    
+    <!-- Soft Drop Shadow for Depth -->
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ring (Hallmark Border) -->
+  <circle cx="256" cy="256" r="232" fill="none" stroke="url(#goldGrad)" stroke-width="10" filter="url(#subtleShadow)" />
+  <circle cx="256" cy="256" r="216" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="6 5" opacity="0.6" />
+
+  <!-- Background Paper Sheet -->
+  <g filter="url(#subtleShadow)">
+    <!-- Main white paper sheet with rounded bottom corners and clean outline -->
+    <path d="M 166 136 
+             L 300 136 
+             L 346 182 
+             L 346 370 
+             A 10 10 0 0 1 336 380 
+             L 176 380 
+             A 10 10 0 0 1 166 370 
+             Z" 
+          fill="#ffffff" 
+          stroke="url(#goldGrad)" 
+          stroke-width="5" 
+          stroke-linejoin="round" />
+    
+    <!-- Dog-ear folded corner of the paper -->
+    <path d="M 300 136 
+             L 300 182 
+             L 346 182 
+             Z" 
+          fill="#faf9f6" 
+          stroke="url(#goldGrad)" 
+          stroke-width="5" 
+          stroke-linejoin="round" />
+          
+    <!-- Minimalist Horizontal Writing Lines -->
+    <!-- Row 1 -->
+    <line x1="192" y1="216" x2="228" y2="216" stroke="#c2a76b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    <line x1="284" y1="216" x2="320" y2="216" stroke="#c2a76b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    
+    <!-- Row 2 -->
+    <line x1="192" y1="266" x2="220" y2="266" stroke="#c2a76b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    <line x1="292" y1="266" x2="320" y2="266" stroke="#c2a76b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+
+    <!-- Row 3 -->
+    <line x1="192" y1="316" x2="228" y2="316" stroke="#c2a76b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    <line x1="284" y1="316" x2="320" y2="316" stroke="#c2a76b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+  </g>
+
+  <!-- Foreground Fountain Pen Nib (Stylized & Elegant) -->
+  <g filter="url(#subtleShadow)">
+    <!-- Gold Nib Outer Shape (pointing upwards) -->
+    <path d="M 210 372
+             C 210 330, 206 280, 200 240
+             C 194 205, 212 175, 256 122
+             C 300 175, 318 205, 312 240
+             C 306 280, 302 330, 302 372
+             Z" 
+          fill="url(#goldGrad)" 
+          stroke="#8c6f34"
+          stroke-width="1.5" />
+
+    <!-- Dark Inlay Accent on Nib -->
+    <path d="M 226 372
+             C 226 335, 222 290, 218 255
+             C 214 230, 224 205, 256 166
+             C 288 205, 298 230, 294 255
+             C 290 290, 286 335, 286 372
+             Z" 
+          fill="url(#darkGrad)" />
+          
+    <!-- Gold Accent Line inside Dark Inlay -->
+    <path d="M 234 372
+             C 234 340, 231 300, 228 270
+             C 226 250, 232 230, 256 196
+             C 280 230, 286 250, 284 270
+             C 281 300, 278 340, 278 372
+             Z" 
+          fill="none" 
+          stroke="url(#goldGrad)" 
+          stroke-width="3.5" />
+
+    <!-- Breather Hole showing white paper background -->
+    <circle cx="256" cy="242" r="11" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="2.5" />
+    
+    <!-- Nib Slit line -->
+    <line x1="256" y1="253" x2="256" y2="123" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+    <line x1="256" y1="253" x2="256" y2="123" stroke="url(#darkGrad)" stroke-width="2" stroke-linecap="round" />
+  </g>
 </svg>

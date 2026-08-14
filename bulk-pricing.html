@@ -626,16 +626,43 @@
         padding: 2rem 1.5rem;
       }
     }
+    }
+
+    /* Co-Branding Partnerships Styles */
+    .cobranding-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cobranding-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    
+    @media (max-width: 992px) {
+      .cobranding-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+      }
+      .cobranding-container .promo-content {
+        text-align: center !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Header Sticky Navbar -->
+          <!-- Header Sticky Navbar -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-container">
       <a href="index.html" class="logo" id="logoLink">
-        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-        <span class="logo-text">Quill</span>
+        <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+        <span class="logo-text">Aura Paper</span>
       </a>
       
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
@@ -649,8 +676,8 @@
               Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
             </a>
             <div class="dropdown-menu" id="homeDropdownMenu">
-              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
-              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+              <a href="index.html" class="dropdown-link">Home 1</a>
+              <a href="home2.html" class="dropdown-link">Home 2</a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -664,11 +691,10 @@
         </ul>
         
         <div class="action-buttons">
-          
           <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
           <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
-        <i class="fas fa-exchange-alt"></i>
-      </button>
+            <i class="fas fa-exchange-alt"></i>
+          </button>
           <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
         </div>
       </div>
@@ -822,6 +848,21 @@
     </div>
   </section>
 
+  <!-- SECTION: Institutional Co-Branding Partnerships -->
+  <section class="cobranding-section" id="brandCobranding">
+    <div class="cobranding-container">
+      <div class="promo-content" style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Co-Branding Options</span>
+        <h2 style="font-family:'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.5rem;">Partner Brand Co-Branding</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">Align your business or school brand with world-class quality. Through our official partnerships, we offer bulk custom co-branding options for Leuchtturm1917, Rhodia, and Moleskine notebooks. Emboss your company logo, university crest, or custom design alongside the iconic partner brand logo, complete with matching presentation boxes.</p>
+        <a href="#inquiry-section" class="btn btn-primary" style="padding: 0.7rem 1.8rem; border-radius:30px;"><i class="fas fa-handshake"></i> Launch Custom Request</a>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/brand_cobranding.png" alt="Institutional Custom Co-branded Notebooks" style="width:100%; border-radius: 20px;">
+      </div>
+    </div>
+  </section>
+
   <!-- SECTION 4: Ordering Process Timeline -->
   <section class="bulk-section" id="process-section">
     <div class="section-container">
@@ -879,7 +920,7 @@
             <div class="testimonial-stars">
               <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
             </div>
-            <p class="testimonial-quote">"Quill crafted 80 custom wax seal kits for our luxury resort guest welcome packs. The craftsmanship has become a true signature touch."</p>
+            <p class="testimonial-quote">"Aura Paper crafted 80 custom wax seal kits for our luxury resort guest welcome packs. The craftsmanship has become a true signature touch."</p>
             <div class="testimonial-author">David K. — Guest Relations Director, The Peninsula</div>
           </div>
         </div>
@@ -1029,8 +1070,8 @@
         <!-- Col 1: Brand -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-            <span class="logo-text">Quill</span>
+            <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+            <span class="logo-text">Aura Paper</span>
           </a>
           <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
           <div class="social-links">
@@ -1043,10 +1084,11 @@
         <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Explore</h4>
-          <ul class="footer-links">
+                                                  <ul class="footer-links">
             <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
             <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
             <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Artisan Gallery</a></li>
             <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
             <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
           </ul>
@@ -1101,126 +1143,17 @@
     </div>
   </footer>
 
-  <!-- Interactivity Scripts -->
+      <!-- Interactivity Scripts -->
   <script>
     (function() {
       // DOM Elements
       const hamburger = document.getElementById('hamburgerBtn');
       const navMenu = document.getElementById('navMenu');
-      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
-      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       const darkModeToggle = document.getElementById('darkModeToggle');
       const rtlToggleBtn = document.getElementById('rtlToggleBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
       const currentYearSpan = document.getElementById('currentYear');
       const logoLink = document.getElementById('logoLink');
-
-      // Calculator DOM Elements
-      const calcProduct = document.getElementById('calcProduct');
-      const calcQty = document.getElementById('calcQty');
-      const calcQtySlider = document.getElementById('calcQtySlider');
-      const calcEmboss = document.getElementById('calcEmboss');
-      const calcWrap = document.getElementById('calcWrap');
-      const calcFast = document.getElementById('calcFast');
-      
-      const basePriceDisp = document.getElementById('basePrice');
-      const discountDisp = document.getElementById('discountRate');
-      const customCostDisp = document.getElementById('customCost');
-      const wrapCostDisp = document.getElementById('wrapCost');
-      const fastCostDisp = document.getElementById('fastCost');
-      const totalDisp = document.getElementById('calcTotal');
-      
-      // Inquiry Form Sync Elements
-      const applyQuoteBtn = document.getElementById('applyQuoteBtn');
-      const formProduct = document.getElementById('formProduct');
-      const formQty = document.getElementById('formQty');
-      const formName = document.getElementById('formName');
-
-      function calculateBulkPricing() {
-        const basePrice = parseFloat(calcProduct.value);
-        let qty = parseInt(calcQty.value);
-        if (isNaN(qty) || qty < 1) qty = 1;
-        
-        const hasEmboss = calcEmboss.checked;
-        const hasWrap = calcWrap.checked;
-        const hasFast = calcFast.checked;
-
-        // Discount brackets
-        let discount = 0; // percentage
-        if (qty >= 10 && qty < 25) discount = 0.10; // 10%
-        else if (qty >= 25 && qty < 50) discount = 0.15; // 15%
-        else if (qty >= 50 && qty < 100) discount = 0.20; // 20%
-        else if (qty >= 100) discount = 0.30; // 30%
-
-        const unitBasePrice = basePrice * (1 - discount);
-        const embossCharge = hasEmboss ? 3.00 : 0.00;
-        const wrapCharge = hasWrap ? 5.00 : 0.00;
-        const fastCharge = hasFast ? 2.50 : 0.00;
-        
-        const total = (unitBasePrice + embossCharge + wrapCharge + fastCharge) * qty;
-
-        basePriceDisp.textContent = `$${basePrice.toFixed(2)}`;
-        discountDisp.textContent = discount > 0 ? `${(discount * 100)}% Off` : "0% (Min 10 units for discount)";
-        customCostDisp.textContent = hasEmboss ? `+$3.00/unit (+$${(qty * 3).toFixed(2)})` : "$0.00";
-        wrapCostDisp.textContent = hasWrap ? `+$5.00/unit (+$${(qty * 5).toFixed(2)})` : "$0.00";
-        fastCostDisp.textContent = hasFast ? `+$2.50/unit (+$${(qty * 2.5).toFixed(2)})` : "Standard (10-14 days)";
-        totalDisp.textContent = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-      }
-
-      // Sync Number input and Range slider
-      if (calcQty && calcQtySlider) {
-        calcQty.addEventListener('input', () => {
-          calcQtySlider.value = calcQty.value;
-          calculateBulkPricing();
-        });
-        calcQtySlider.addEventListener('input', () => {
-          calcQty.value = calcQtySlider.value;
-          calculateBulkPricing();
-        });
-      }
-
-      calcProduct.addEventListener('change', calculateBulkPricing);
-      calcEmboss.addEventListener('change', calculateBulkPricing);
-      calcWrap.addEventListener('change', calculateBulkPricing);
-      calcFast.addEventListener('change', calculateBulkPricing);
-
-      // Initial run
-      calculateBulkPricing();
-
-      // Sync with Inquiry Form and Scroll down
-      if (applyQuoteBtn) {
-        applyQuoteBtn.addEventListener('click', () => {
-          // Sync product selection
-          const selectedText = calcProduct.options[calcProduct.selectedIndex].text.split(' ($')[0].trim();
-          for (let i = 0; i < formProduct.options.length; i++) {
-            if (formProduct.options[i].value === selectedText) {
-              formProduct.selectedIndex = i;
-              break;
-            }
-          }
-          
-          // Sync quantity
-          formQty.value = calcQty.value;
-          
-          // Sync customization dropdown based on checkboxed state
-          const formCustomType = document.getElementById('formCustomType');
-          if (calcEmboss.checked) {
-            formCustomType.value = calcProduct.selectedIndex === 1 ? "Laser Engraving" : "Logo Embossing";
-          } else {
-            formCustomType.value = "None";
-          }
-
-          // Scroll to the inquiry section smoothly
-          const targetSection = document.getElementById('inquiry-section');
-          if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
-            // Focus on Name input
-            setTimeout(() => {
-              if (formName) formName.focus();
-            }, 800);
-          }
-        });
-      }
 
       // Scroll event for styling sticky header on scroll
       window.addEventListener('scroll', () => {
@@ -1257,10 +1190,15 @@
         }
       });
 
-      // Home Dropdown for mobile screens (clicks instead of hover)
+      // Home Dropdown click handler for mobile screens
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       if (homeDropdownToggle && homeDropdownMenu) {
         homeDropdownToggle.addEventListener('click', (e) => {
-          if (window.innerWidth <= 1024) {
+          const hamburgerEl = document.getElementById('hamburgerBtn');
+          const isMobile = hamburgerEl && window.getComputedStyle(hamburgerEl).display !== 'none';
+          
+          if (isMobile) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = homeDropdownMenu.classList.toggle('show');
@@ -1332,15 +1270,16 @@
       const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
       document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === 'bulk-pricing.html' && href === 'bulk-pricing.html'))) {
+        if (href && href === currentPath) {
           link.classList.add('active');
-          const parentLi = link.closest('li');
-          if (parentLi) {
-            const toggle = parentLi.querySelector('.dropdown-toggle');
-            if (toggle) toggle.classList.add('active');
-          }
         }
       });
+      
+      // If active page is index.html or home2.html, highlight the parent dropdown toggle
+      if (currentPath === 'index.html' || currentPath === 'home2.html') {
+        const homeToggle = document.getElementById('homeDropdownToggle');
+        if (homeToggle) homeToggle.classList.add('active');
+      }
       
     })();
   </script>

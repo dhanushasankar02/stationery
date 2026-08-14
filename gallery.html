@@ -553,12 +553,12 @@
 </head>
 <body>
 
-  <!-- Header Sticky Navbar -->
+          <!-- Header Sticky Navbar -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-container">
       <a href="index.html" class="logo" id="logoLink">
-        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-        <span class="logo-text">Quill</span>
+        <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+        <span class="logo-text">Aura Paper</span>
       </a>
       
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
@@ -572,8 +572,8 @@
               Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
             </a>
             <div class="dropdown-menu" id="homeDropdownMenu">
-              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
-              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+              <a href="index.html" class="dropdown-link">Home 1</a>
+              <a href="home2.html" class="dropdown-link">Home 2</a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -589,8 +589,8 @@
         <div class="action-buttons">
           <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
           <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
-        <i class="fas fa-exchange-alt"></i>
-      </button>
+            <i class="fas fa-exchange-alt"></i>
+          </button>
           <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
         </div>
       </div>
@@ -896,8 +896,8 @@
         <!-- Col 1: Brand -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-            <span class="logo-text">Quill</span>
+            <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+            <span class="logo-text">Aura Paper</span>
           </a>
           <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
           <div class="social-links">
@@ -910,10 +910,11 @@
         <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Explore</h4>
-          <ul class="footer-links">
+                                                  <ul class="footer-links">
             <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
             <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
             <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Artisan Gallery</a></li>
             <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
             <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
           </ul>
@@ -968,18 +969,19 @@
     </div>
   </footer>
 
-  <!-- Interactivity Scripts -->
+      <!-- Interactivity Scripts -->
   <script>
     (function() {
+      // DOM Elements
       const hamburger = document.getElementById('hamburgerBtn');
       const navMenu = document.getElementById('navMenu');
-      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
-      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       const darkModeToggle = document.getElementById('darkModeToggle');
       const rtlToggleBtn = document.getElementById('rtlToggleBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
       const currentYearSpan = document.getElementById('currentYear');
+      const logoLink = document.getElementById('logoLink');
 
+      // Scroll event for styling sticky header on scroll
       window.addEventListener('scroll', () => {
         const header = document.getElementById('mainNavbar');
         if (window.scrollY > 50) {
@@ -989,6 +991,7 @@
         }
       });
 
+      // Mobile Menu Drawer Toggling
       if (hamburger && navMenu) {
         hamburger.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1004,16 +1007,24 @@
         });
       }
 
+      // Close mobile menu when clicking outside
       document.addEventListener('click', (e) => {
         if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
           navMenu.classList.remove('active');
           hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
         }
       });
 
+      // Home Dropdown click handler for mobile screens
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       if (homeDropdownToggle && homeDropdownMenu) {
         homeDropdownToggle.addEventListener('click', (e) => {
-          if (window.innerWidth <= 1024) {
+          const hamburgerEl = document.getElementById('hamburgerBtn');
+          const isMobile = hamburgerEl && window.getComputedStyle(hamburgerEl).display !== 'none';
+          
+          if (isMobile) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = homeDropdownMenu.classList.toggle('show');
@@ -1022,6 +1033,7 @@
         });
       }
 
+      // Dark Mode Toggling & Preference Storage
       const isDark = localStorage.getItem('darkMode') === 'enabled';
       if (isDark) {
         document.body.classList.add('dark-mode');
@@ -1048,6 +1060,7 @@
         });
       }
 
+      // RTL Toggling & Direction Settings
       let isRTL = localStorage.getItem('rtlMode') === 'enabled';
       function applyRTL(rtlActive) {
         if (rtlActive) {
@@ -1066,6 +1079,7 @@
         });
       }
 
+      // Smooth Back to Top
       if (backToTopBtn) {
         backToTopBtn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -1073,41 +1087,26 @@
         });
       }
 
+      // Dynamic Copyright Year
       if (currentYearSpan) {
         currentYearSpan.textContent = new Date().getFullYear();
       }
 
+      // Set active navigation states based on path
       const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
       document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === 'gallery.html' && href === 'gallery.html'))) {
+        if (href && href === currentPath) {
           link.classList.add('active');
-          const parentLi = link.closest('li');
-          if (parentLi) {
-            const toggle = parentLi.querySelector('.dropdown-toggle');
-            if (toggle) toggle.classList.add('active');
-          }
         }
       });
       
-      // Copy to Clipboard Swatches
-      const toast = document.getElementById('swatchToast');
-      window.copyToClipboard = function(hex, name) {
-        navigator.clipboard.writeText(hex).then(() => {
-          if (toast) {
-            toast.textContent = `Copied "${name}" (${hex}) to clipboard!`;
-            toast.classList.add('show');
-            setTimeout(() => {
-              toast.classList.remove('show');
-            }, 2500);
-          }
-        }).catch(err => {
-          console.error('Failed to copy: ', err);
-        });
-      };
-
-
-
+      // If active page is index.html or home2.html, highlight the parent dropdown toggle
+      if (currentPath === 'index.html' || currentPath === 'home2.html') {
+        const homeToggle = document.getElementById('homeDropdownToggle');
+        if (homeToggle) homeToggle.classList.add('active');
+      }
+      
     })();
   </script>
 </body>

@@ -29,6 +29,7 @@
       background-position: center center;
       background-repeat: no-repeat;
       background-size: cover;
+      background-attachment: fixed;
       color: #ffffff;
       text-align: center;
       padding: 6rem 2rem;
@@ -189,6 +190,33 @@
       }
     }
 
+    /* RTL Timeline overrides */
+    html[dir="rtl"] .timeline {
+      padding-right: 2.2rem;
+      padding-left: 0;
+      border-right: 2px solid var(--border);
+      border-left: none;
+    }
+    html[dir="rtl"] .timeline-item::before {
+      right: -2.55rem;
+      left: auto;
+    }
+    html[dir="rtl"] .timeline-desc {
+      text-align: right;
+      direction: ltr;
+    }
+    
+    @media (max-width: 480px) {
+      html[dir="rtl"] .timeline {
+        padding-right: 1.5rem;
+        padding-left: 0;
+      }
+      html[dir="rtl"] .timeline-item::before {
+        right: -1.85rem;
+        left: auto;
+      }
+    }
+
     .process-steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
@@ -230,18 +258,215 @@
       .about-grid.reverse > .about-img-wrapper { order: 2; }
       .stats-container { grid-template-columns: 1fr; gap:2.5rem; }
       .about-hero h1 { font-size:2.6rem; }
+      .about-hero { background-attachment: scroll; }
       .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Artisan Color Palettes styling */
+    .palette-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .palette-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .palette-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      text-align: center;
+    }
+    .palette-swatches {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .swatch-row:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+    .swatch-color {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .swatch-code {
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .swatch-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-left: auto;
+    }
+
+    /* Studio Spotlight styling */
+    .studio-section {
+      background: var(--bg-surface);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-container {
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    /* Material Showcase styling */
+    .materials-section {
+      background: var(--bg-body);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3.5rem auto 0 auto;
+    }
+    .material-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      transition: all 0.3s ease;
+    }
+    .material-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .material-icon-wrapper {
+      background: var(--accent-light);
+      color: var(--accent);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
+      transition: all 0.3s ease;
+    }
+    .material-card:hover .material-icon-wrapper {
+      background: var(--accent);
+      color: #fff;
+    }
+    .material-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
+    }
+    .material-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    body.dark-mode .material-icon-wrapper {
+      background: var(--bg-surface);
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .material-card:hover .material-icon-wrapper {
+      background: hsl(200, 95%, 50%);
+      color: #fff;
+    }
+    body.dark-mode .swatch-row:hover {
+      border-color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .swatch-code {
+      color: var(--text-primary);
+    }
+    
+    /* Toast Alert Style */
+    .toast-alert {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(30, 26, 23, 0.9);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 10000;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    .toast-alert.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 992px) {
+      .palette-grid, .materials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.8rem;
+      }
+      .studio-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+      }
+      .studio-container .promo-content {
+        text-align: center !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .palette-grid, .materials-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header Sticky Navbar -->
+          <!-- Header Sticky Navbar -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-container">
       <a href="index.html" class="logo" id="logoLink">
-        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-        <span class="logo-text">Quill</span>
+        <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+        <span class="logo-text">Aura Paper</span>
       </a>
       
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
@@ -255,8 +480,8 @@
               Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
             </a>
             <div class="dropdown-menu" id="homeDropdownMenu">
-              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
-              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+              <a href="index.html" class="dropdown-link">Home 1</a>
+              <a href="home2.html" class="dropdown-link">Home 2</a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -270,11 +495,10 @@
         </ul>
         
         <div class="action-buttons">
-          
           <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
           <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
-        <i class="fas fa-exchange-alt"></i>
-      </button>
+            <i class="fas fa-exchange-alt"></i>
+          </button>
           <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
         </div>
       </div>
@@ -353,7 +577,7 @@
     <h2 class="section-title">Our Journey</h2>
     <p class="section-subtitle">Milestones that shaped our heritage.</p>
     <div class="timeline">
-      <div class="timeline-item"><span class="timeline-year">2010</span><div class="timeline-desc"><h4>Founded in Florence</h4><p>Inspired by Renaissance papermaking traditions, we began crafting our.</p></div></div>
+      <div class="timeline-item"><span class="timeline-year">2010</span><div class="timeline-desc"><h4>Founded in Florence</h4><p>Inspired by Renaissance papermaking traditions, we began crafting our first hand-bound journals.</p></div></div>
       <div class="timeline-item"><span class="timeline-year">2014</span><div class="timeline-desc"><h4>First Fountain Pen</h4><p>Launched our signature pen with a hand-polished 14k gold nib.</p></div></div>
       <div class="timeline-item"><span class="timeline-year">2019</span><div class="timeline-desc"><h4>Zero-Waste Commitment</h4><p>Transitioned to 100% recyclable packaging and carbon-neutral shipping.</p></div></div>
       <div class="timeline-item"><span class="timeline-year">2024</span><div class="timeline-desc"><h4>Global Community</h4><p>Reached 40,000 creators worldwide and opened our first flagship studio.</p></div></div>
@@ -397,6 +621,109 @@
     </div>
   </section>
 
+  <!-- Studio Spotlight Section -->
+  <section class="studio-section" id="studioSpotlight" style="border-top: 1px solid var(--border);">
+    <div class="studio-container">
+      <div class="hero-img-wrapper" style="border-radius: 20px;">
+        <img src="images/bookbinding_studio.png" alt="Inside Our NY Bookbinding Studio Workbench" style="width:100%; border-radius: 20px;">
+      </div>
+      <div class="promo-content" style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Artisan Studio</span>
+        <h2>Inside Our NY Bookbinding Studio</h2>
+        <p>Step behind the scenes of Aura Paper. Every journal is bound using traditional cotton stitching frames, and hot stamp plates are hand-centered inside mechanical stamping machines. We dye leather covers in small, controlled batches using plant-based walnut and acorn dyes to protect fiber strength and ensure color depth that ages beautifully with use.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials Showcase Section -->
+  <section class="materials-section" id="artisanMaterials">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Textural Curation</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary); margin: 0 0 1rem 0;">Artisan Material Showcase</h2>
+      <p style="color:var(--text-secondary); line-height: 1.6;">The core tactile materials that define the look and longevity of Aura Paper creations.</p>
+    </div>
+    
+    <div class="materials-grid">
+      <div class="material-card">
+        <div class="material-icon-wrapper"><i class="fas fa-scroll"></i></div>
+        <h3>120 GSM Cotton Rag Paper</h3>
+        <p>Hand-pressed from recycled cotton fibers, leaving a soft, fibrous deckled edge that absorbs fountain pen inks.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrapper"><i class="fas fa-seedling"></i></div>
+        <h3>Vegetable Tanned Leather</h3>
+        <p>Naturally dyed with plant walnut shells, creating a rich organic cover that builds a unique caramel patina over years of use.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrapper"><i class="fas fa-pen-fancy"></i></div>
+        <h3>Oblique Brass Nib Holders</h3>
+        <p>Turned from solid walnut and fitted with adjustable brass flanges, balanced to reduce hand fatigue during long writing sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artisan Color Palettes Section -->
+  <section class="palette-section" id="colorPalettes">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Design System</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--text-primary); margin: 0 0 1rem 0;">Artisan Color Palettes</h2>
+      <p style="color:var(--text-secondary); line-height: 1.6;">Click on any seasonal swatch row below to copy the HEX code to your clipboard.</p>
+    </div>
+    
+    <div class="palette-grid">
+      <div class="palette-card">
+        <h3>Spring Botanical</h3>
+        <div class="palette-swatches">
+          <div class="swatch-row" onclick="copyToClipboard('#A3B899', 'Sage Green')">
+            <div class="swatch-color" style="background:#A3B899;"></div>
+            <span class="swatch-code">#A3B899</span>
+            <span class="swatch-label">Sage Green</span>
+          </div>
+          <div class="swatch-row" onclick="copyToClipboard('#F4EAE1', 'Pressed Linen')">
+            <div class="swatch-color" style="background:#F4EAE1;"></div>
+            <span class="swatch-code">#F4EAE1</span>
+            <span class="swatch-label">Pressed Linen</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="palette-card">
+        <h3>Autumn Vintage</h3>
+        <div class="palette-swatches">
+          <div class="swatch-row" onclick="copyToClipboard('#C88A58', 'Copper Amber')">
+            <div class="swatch-color" style="background:#C88A58;"></div>
+            <span class="swatch-code">#C88A58</span>
+            <span class="swatch-label">Copper Amber</span>
+          </div>
+          <div class="swatch-row" onclick="copyToClipboard('#4A3E3D', 'Walnut Dye')">
+            <div class="swatch-color" style="background:#4A3E3D;"></div>
+            <span class="swatch-code">#4A3E3D</span>
+            <span class="swatch-label">Walnut Dye</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="palette-card">
+        <h3>Winter Minimalist</h3>
+        <div class="palette-swatches">
+          <div class="swatch-row" onclick="copyToClipboard('#1E2A38', 'Slate Navy')">
+            <div class="swatch-color" style="background:#1E2A38;"></div>
+            <span class="swatch-code">#1E2A38</span>
+            <span class="swatch-label">Slate Navy</span>
+          </div>
+          <div class="swatch-row" onclick="copyToClipboard('#ECEFF1', 'Frosted Paper')">
+            <div class="swatch-color" style="background:#ECEFF1;"></div>
+            <span class="swatch-code">#ECEFF1</span>
+            <span class="swatch-label">Frosted Paper</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Clipboard Alerts -->
+  <div class="toast-alert" id="swatchToast">HEX color code copied to clipboard!</div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-container">
@@ -404,8 +731,8 @@
         <!-- Col 1: Brand -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-            <span class="logo-text">Quill</span>
+            <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+            <span class="logo-text">Aura Paper</span>
           </a>
           <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
           <div class="social-links">
@@ -418,10 +745,11 @@
         <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Explore</h4>
-          <ul class="footer-links">
+                                                  <ul class="footer-links">
             <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
             <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
             <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Artisan Gallery</a></li>
             <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
             <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
           </ul>
@@ -476,14 +804,12 @@
     </div>
   </footer>
 
-  <!-- Interactivity Scripts -->
+      <!-- Interactivity Scripts -->
   <script>
     (function() {
       // DOM Elements
       const hamburger = document.getElementById('hamburgerBtn');
       const navMenu = document.getElementById('navMenu');
-      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
-      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       const darkModeToggle = document.getElementById('darkModeToggle');
       const rtlToggleBtn = document.getElementById('rtlToggleBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
@@ -505,7 +831,6 @@
         hamburger.addEventListener('click', (e) => {
           e.stopPropagation();
           navMenu.classList.toggle('active');
-          // Rotate hamburger icon slightly for aesthetic feedback
           const icon = hamburger.querySelector('i');
           if (navMenu.classList.contains('active')) {
             icon.className = 'fas fa-times';
@@ -522,13 +847,19 @@
         if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
           navMenu.classList.remove('active');
           hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
         }
       });
 
-      // Home Dropdown for mobile screens (clicks instead of hover)
+      // Home Dropdown click handler for mobile screens
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       if (homeDropdownToggle && homeDropdownMenu) {
         homeDropdownToggle.addEventListener('click', (e) => {
-          if (window.innerWidth <= 1024) {
+          const hamburgerEl = document.getElementById('hamburgerBtn');
+          const isMobile = hamburgerEl && window.getComputedStyle(hamburgerEl).display !== 'none';
+          
+          if (isMobile) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = homeDropdownMenu.classList.toggle('show');
@@ -600,23 +931,16 @@
       const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
       document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === 'index.html' && href === '#'))) {
-          // If home, handle specific states
-          if (href === '#') {
-            // Keep home highlighted if on home1 or home2
-            if (currentPath === 'index.html' || currentPath === 'home2.html') {
-              link.classList.add('active');
-            }
-          } else {
-            link.classList.add('active');
-          }
-          const parentLi = link.closest('li');
-          if (parentLi) {
-            const toggle = parentLi.querySelector('.dropdown-toggle');
-            if (toggle) toggle.classList.add('active');
-          }
+        if (href && href === currentPath) {
+          link.classList.add('active');
         }
       });
+      
+      // If active page is index.html or home2.html, highlight the parent dropdown toggle
+      if (currentPath === 'index.html' || currentPath === 'home2.html') {
+        const homeToggle = document.getElementById('homeDropdownToggle');
+        if (homeToggle) homeToggle.classList.add('active');
+      }
       
     })();
   </script>

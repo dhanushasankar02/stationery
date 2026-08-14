@@ -154,6 +154,13 @@
       .product-grid {
         grid-template-columns: 1fr;
       }
+      .quiz-options {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .quiz-card {
+        padding: 1.5rem;
+      }
     }
     
     /* 1. Daily Deals Section */
@@ -241,12 +248,23 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.5rem;
-      font-size: 1.05rem;
+      padding: 1.2rem 1rem;
+      font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
       color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-align: center;
+    }
+    .quiz-opt-btn i {
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin: 0 !important;
     }
     .quiz-opt-btn:hover {
       border-color: var(--accent);
@@ -443,12 +461,12 @@
 </head>
 <body>
 
-  <!-- Header Sticky Navbar -->
+          <!-- Header Sticky Navbar -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-container">
       <a href="index.html" class="logo" id="logoLink">
-        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-        <span class="logo-text">Quill</span>
+        <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+        <span class="logo-text">Aura Paper</span>
       </a>
       
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
@@ -462,8 +480,8 @@
               Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
             </a>
             <div class="dropdown-menu" id="homeDropdownMenu">
-              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
-              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+              <a href="index.html" class="dropdown-link">Home 1</a>
+              <a href="home2.html" class="dropdown-link">Home 2</a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -477,11 +495,10 @@
         </ul>
         
         <div class="action-buttons">
-          
           <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
           <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
-        <i class="fas fa-exchange-alt"></i>
-      </button>
+            <i class="fas fa-exchange-alt"></i>
+          </button>
           <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
         </div>
       </div>
@@ -577,7 +594,7 @@
               <img src="images/desk_organizer.png" alt="Pastel Daily Planner Organizer">
             </div>
             <div class="product-info">
-              <span class="product-brand">Quill Office</span>
+              <span class="product-brand">Aura Office</span>
               <a href="#" class="product-title">Pastel Daily Planner Organizer</a>
               <span class="product-price">$24.00</span>
             </div>
@@ -588,31 +605,31 @@
               <img src="images/rose_gold_pen.png" alt="Rose Gold Pen">
             </div>
             <div class="product-info">
-              <span class="product-brand">Quill Writing</span>
+              <span class="product-brand">Aura Writing</span>
               <a href="#" class="product-title">Classic Rose Gold Writing Pen</a>
               <span class="product-price">$35.00</span>
             </div>
           </div>
           <!-- Product 7 -->
-          <div class="product-card" data-category="writing" data-price="22">
+          <div class="product-card" data-category="office" data-price="55">
             <div class="product-img-wrapper">
-              <img src="images/primary_bundle.png" alt="Primary School Pack">
+              <img src="images/navy_journal.png" alt="Monogram Navy Leather Journal Set">
             </div>
             <div class="product-info">
-              <span class="product-brand">Quill Study</span>
-              <a href="#" class="product-title">Primary School Student Package </a>
-              <span class="product-price">$22.00</span>
+              <span class="product-brand">Aura Signature</span>
+              <a href="#" class="product-title">Monogram Navy Leather Journaling Set</a>
+              <span class="product-price">$55.00</span>
             </div>
           </div>
           <!-- Product 8 -->
-          <div class="product-card" data-category="art" data-price="45">
+          <div class="product-card" data-category="art" data-price="24">
             <div class="product-img-wrapper">
-              <img src="images/writing_papers.png" alt="Art student package">
+              <img src="images/teal_inkwell.png" alt="Emerald Teal Inkwell Set">
             </div>
             <div class="product-info">
-              <span class="product-brand">Quill Art</span>
-              <a href="#" class="product-title">Art Student Creative Painting Package</a>
-              <span class="product-price">$45.00</span>
+              <span class="product-brand">Artisan Inks</span>
+              <a href="#" class="product-title">Emerald Teal Shimmering Calligraphy Inkwell Set</a>
+              <span class="product-price">$24.00</span>
             </div>
           </div>
         </div>
@@ -812,6 +829,23 @@
     </div>
   </section>
 
+  <!-- Brand Partnerships Ribbon -->
+  <section class="partners-ribbon-section" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 3.5rem 2rem; text-align: center;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Official Reseller</span>
+      <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 2rem; color: var(--text-primary);">Authorized Partner for World-Class Brands</h3>
+      <p style="color:var(--text-secondary); max-width: 750px; margin: 0 auto 2.5rem auto; font-size: 0.95rem; line-height: 1.6;">
+        We partner directly with leading heritage stationery manufacturers to import premium products. Through our design studio, we offer official co-branding and monogram embossing for bulk orders.
+      </p>
+      <div style="display: flex; justify-content: center; align-items: center; gap: 4rem; flex-wrap: wrap; opacity: 0.85;">
+        <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.4rem; color: var(--text-primary); letter-spacing: 0.05em;">MOLESKINE</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--text-primary); letter-spacing: 0.1em;">LAMY</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.4rem; color: var(--text-primary); text-transform: uppercase; font-style: italic; letter-spacing: 0.05em;">RHODIA</div>
+        <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; color: var(--text-primary); letter-spacing: 0.02em;">LEUCHTTURM1917</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-container">
@@ -819,8 +853,8 @@
         <!-- Col 1: Brand -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-            <span class="logo-text">Quill</span>
+            <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+            <span class="logo-text">Aura Paper</span>
           </a>
           <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
           <div class="social-links">
@@ -833,10 +867,11 @@
         <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Explore</h4>
-          <ul class="footer-links">
+                                                  <ul class="footer-links">
             <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
             <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
             <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Artisan Gallery</a></li>
             <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
             <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
           </ul>
@@ -891,121 +926,17 @@
     </div>
   </footer>
 
-  <!-- Interactivity Scripts -->
+      <!-- Interactivity Scripts -->
   <script>
     (function() {
       // DOM Elements
       const hamburger = document.getElementById('hamburgerBtn');
       const navMenu = document.getElementById('navMenu');
-      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
-      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       const darkModeToggle = document.getElementById('darkModeToggle');
       const rtlToggleBtn = document.getElementById('rtlToggleBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
       const currentYearSpan = document.getElementById('currentYear');
       const logoLink = document.getElementById('logoLink');
-
-      // Catalog elements
-      const productGrid = document.getElementById('productGrid');
-      const catalogSearch = document.getElementById('catalogSearch');
-      const checkboxes = document.querySelectorAll('.category-checkbox');
-      const priceCheckboxes = document.querySelectorAll('.price-checkbox');
-      const sortSelect = document.getElementById('sortSelect');
-      const productCount = document.getElementById('productCount');
-      const productCards = Array.from(document.querySelectorAll('.product-card'));
-
-      // Check URL parameters for filtering on page load
-      const urlParams = new URLSearchParams(window.location.search);
-      const catParam = urlParams.get('cat');
-      const searchParam = urlParams.get('search');
-      
-      if (catParam) {
-        checkboxes.forEach(chk => {
-          chk.checked = (chk.value === catParam);
-        });
-      }
-      if (searchParam && catalogSearch) {
-        catalogSearch.value = searchParam;
-      }
-
-      // Filter and Sort function
-      function filterAndSortProducts() {
-        const query = catalogSearch ? catalogSearch.value.toLowerCase().trim() : '';
-        const activeCategories = Array.from(checkboxes).length > 0
-          ? Array.from(checkboxes).filter(chk => chk.checked).map(chk => chk.value)
-          : [];
-        
-        const activePrices = Array.from(priceCheckboxes).length > 0
-          ? Array.from(priceCheckboxes).filter(chk => chk.checked).map(chk => chk.value)
-          : [];
-
-        let visibleCards = productCards.filter(card => {
-          const category = card.dataset.category;
-          const price = parseFloat(card.dataset.price);
-          const title = card.querySelector('.product-title').textContent.toLowerCase();
-          const brand = card.querySelector('.product-brand').textContent.toLowerCase();
-          
-          // Keyword match
-          const matchesQuery = title.includes(query) || brand.includes(query);
-          
-          // Category match
-          const matchesCategory = activeCategories.length > 0 ? activeCategories.includes(category) : true;
-          
-          // Price match
-          let matchesPrice = true;
-          if (activePrices.length > 0) {
-            matchesPrice = false;
-            if (activePrices.includes('under-50') && price < 50) matchesPrice = true;
-            if (activePrices.includes('50-100') && price >= 50 && price <= 100) matchesPrice = true;
-            if (activePrices.includes('over-100') && price > 100) matchesPrice = true;
-          }
-
-          return matchesQuery && matchesCategory && matchesPrice;
-        });
-
-        // Sorting
-        const sortValue = sortSelect.value;
-        if (sortValue === 'price-low') {
-          visibleCards.sort((a, b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
-        } else if (sortValue === 'price-high') {
-          visibleCards.sort((a, b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
-        }
-        
-        // Clear grid and append sorted/filtered cards
-        productGrid.innerHTML = '';
-        visibleCards.forEach(card => {
-          productGrid.appendChild(card);
-        });
-
-        // Update count
-        productCount.textContent = `Showing ${visibleCards.length} of ${productCards.length} products`;
-
-        // Update header heading dynamically based on selected categories
-        const headingElement = document.getElementById('catalogHeading');
-        if (headingElement) {
-          if (activeCategories.length === 1) {
-            const cat = activeCategories[0];
-            if (cat === 'writing') headingElement.textContent = 'Writing Supplies';
-            else if (cat === 'art') headingElement.textContent = 'Art Supplies';
-            else if (cat === 'office') headingElement.textContent = 'Office Supplies';
-          } else if (activeCategories.length > 1) {
-            headingElement.textContent = 'Filtered Catalog';
-          } else {
-            headingElement.textContent = 'All Products';
-          }
-        }
-      }
-
-      // Add event listeners to filter inputs
-      if (catalogSearch) {
-        catalogSearch.addEventListener('input', filterAndSortProducts);
-      }
-      checkboxes.forEach(chk => chk.addEventListener('change', filterAndSortProducts));
-      priceCheckboxes.forEach(chk => chk.addEventListener('change', filterAndSortProducts));
-      sortSelect.addEventListener('change', filterAndSortProducts);
-
-      // Initial filter run
-      filterAndSortProducts();
 
       // Scroll event for styling sticky header on scroll
       window.addEventListener('scroll', () => {
@@ -1042,10 +973,15 @@
         }
       });
 
-      // Home Dropdown for mobile screens (clicks instead of hover)
+      // Home Dropdown click handler for mobile screens
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       if (homeDropdownToggle && homeDropdownMenu) {
         homeDropdownToggle.addEventListener('click', (e) => {
-          if (window.innerWidth <= 1024) {
+          const hamburgerEl = document.getElementById('hamburgerBtn');
+          const isMobile = hamburgerEl && window.getComputedStyle(hamburgerEl).display !== 'none';
+          
+          if (isMobile) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = homeDropdownMenu.classList.toggle('show');
@@ -1117,83 +1053,15 @@
       const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
       document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === 'products.html' && href === 'products.html'))) {
+        if (href && href === currentPath) {
           link.classList.add('active');
-          const parentLi = link.closest('li');
-          if (parentLi) {
-            const toggle = parentLi.querySelector('.dropdown-toggle');
-            if (toggle) toggle.classList.add('active');
-          }
         }
       });
       
-      // FAQ Accordion
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        question.addEventListener('click', () => {
-          const isActive = item.classList.contains('active');
-          faqItems.forEach(i => i.classList.remove('active'));
-          if (!isActive) {
-            item.classList.add('active');
-          }
-        });
-      });
-
-      // Product Finder Quiz
-      const quizSteps = document.querySelectorAll('.quiz-step');
-      const quizOptBtns = document.querySelectorAll('.quiz-opt-btn');
-      const quizResultBox = document.getElementById('quizResultBox');
-      const quizRecommendationText = document.getElementById('quizRecommendationText');
-      const restartQuizBtn = document.getElementById('restartQuizBtn');
-      let quizAnswers = {};
-
-      quizOptBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const step = btn.dataset.step;
-          const value = btn.dataset.value;
-          quizAnswers[step] = value;
-
-          // Transition to next step
-          const currentStepEl = document.getElementById(`quizStep${step}`);
-          currentStepEl.classList.remove('active');
-
-          const nextStep = parseInt(step) + 1;
-          const nextStepEl = document.getElementById(`quizStep${nextStep}`);
-
-          if (nextStepEl) {
-            nextStepEl.classList.add('active');
-          } else {
-            // Show result
-            quizResultBox.classList.add('active');
-            showQuizResult();
-          }
-        });
-      });
-
-      restartQuizBtn.addEventListener('click', () => {
-        quizAnswers = {};
-        quizResultBox.classList.remove('active');
-        document.getElementById('quizStep2').classList.remove('active');
-        document.getElementById('quizStep1').classList.add('active');
-      });
-
-      function showQuizResult() {
-        const purpose = quizAnswers['1'];
-        const texture = quizAnswers['2'];
-
-        let recommendation = '';
-        if (purpose === 'write' && texture === 'smooth') {
-          recommendation = 'Luxury Black & 18K Gold Fountain Pen — for smooth ink flow and elegant journal entries.';
-        } else if (purpose === 'write' && texture === 'textured') {
-          recommendation = 'Gold-Trim Classic Tan Leather Journal — featuring archival textured sheets bound in premium hide.';
-        } else if (purpose === 'art' && texture === 'smooth') {
-          recommendation = 'Artisan Brass Wax Seal Melting Kit — perfect for accenting prints, letters, and custom packaging.';
-        } else {
-          recommendation = 'Deckle-Edge Linen Cotton Writing Paper — ideal for heavy ink washes, charcoal sketching, and fine drawings.';
-        }
-
-        quizRecommendationText.textContent = recommendation;
+      // If active page is index.html or home2.html, highlight the parent dropdown toggle
+      if (currentPath === 'index.html' || currentPath === 'home2.html') {
+        const homeToggle = document.getElementById('homeDropdownToggle');
+        if (homeToggle) homeToggle.classList.add('active');
       }
       
     })();

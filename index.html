@@ -236,91 +236,130 @@
       line-height: 1.6;
     }
     
-    /* Form styles */
-    .contact-form-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 3rem;
-      box-shadow: var(--shadow-sm);
-      max-width: 800px;
+    /* Masonry grid showcase */
+    .masonry-section {
+      padding: 5rem 2rem;
+      max-width: 1400px;
       margin: 0 auto;
     }
-    .contact-form-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-primary);
-      text-align: center;
-    }
-    .form-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-    .form-group-row {
+    .masonry-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
     }
-    .form-field {
+    .masonry-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      transition: all 0.3s ease;
     }
-    .form-field label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-align: left;
-    }
-    .form-input, .form-textarea {
-      background: var(--bg-body);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      outline: none;
-      font-family: inherit;
-    }
-    .form-input:focus, .form-textarea:focus {
+    .masonry-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(44, 34, 24, 0.08);
       border-color: var(--accent);
     }
-    .submit-btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      border-radius: 8px;
-      padding: 0.9rem;
-      font-size: 1rem;
+    .masonry-img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .masonry-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .masonry-item:hover .masonry-img-wrapper img {
+      transform: scale(1.04);
+    }
+    .masonry-content {
+      padding: 2rem;
+    }
+    .masonry-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
       font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.2s;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+      display: inline-block;
     }
-    .submit-btn:hover {
-      background: var(--link-hover);
-      transform: translateY(-1px);
+    .masonry-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-primary);
     }
-    @media (max-width: 576px) {
-      .form-group-row {
+    .masonry-item p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .read-more-link {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .read-more-link:hover {
+      color: var(--accent);
+    }
+    
+    .hero-container.reverse > div:first-of-type {
+      order: 2;
+    }
+    .hero-container.reverse > .hero-img-wrapper {
+      order: 1;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-container.reverse > div:first-of-type {
+        order: 1;
+      }
+      .hero-container.reverse > .hero-img-wrapper {
+        order: 2;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .masonry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.8rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .masonry-grid {
         grid-template-columns: 1fr;
-        gap: 1.2rem;
+        gap: 1.5rem;
       }
-      .contact-form-card {
-        padding: 2rem;
-      }
+    }
+    
+    /* Dark Mode overrides */
+    body.dark-mode .masonry-tag {
+      color: hsl(200, 95%, 65%);
+    }
+    body.dark-mode .read-more-link:hover {
+      color: hsl(200, 95%, 65%);
     }
   </style>
 </head>
 <body>
 
-  <!-- Header Sticky Navbar -->
+          <!-- Header Sticky Navbar -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-container">
       <a href="index.html" class="logo" id="logoLink">
-        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-        <span class="logo-text">Quill</span>
+        <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+        <span class="logo-text">Aura Paper</span>
       </a>
       
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
@@ -334,8 +373,8 @@
               Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
             </a>
             <div class="dropdown-menu" id="homeDropdownMenu">
-              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
-              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+              <a href="index.html" class="dropdown-link">Home 1</a>
+              <a href="home2.html" class="dropdown-link">Home 2</a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -349,11 +388,10 @@
         </ul>
         
         <div class="action-buttons">
-          
           <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
           <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
-        <i class="fas fa-exchange-alt"></i>
-      </button>
+            <i class="fas fa-exchange-alt"></i>
+          </button>
           <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
         </div>
       </div>
@@ -364,16 +402,29 @@
   <section class="hero-section">
     <div class="hero-container">
       <div style="text-align: left;">
-        <span class="hero-subtitle">Quill School & Office Supplies</span>
-        <h1 class="hero-title">Inspiring Learning & Bright Creativity</h1>
-        <p class="hero-desc">Welcome to your ultimate hub for quality education essentials. Discover our organized selection of student bundles, art studio paints, and executive organizers built for classroom stars and modern workspaces.</p>
+        <span class="hero-subtitle">Premium Artisanal Stationery & Writing Tools</span>
+        <h1 class="hero-title">Preserving the Elegant Art of Handwriting</h1>
+        <p class="hero-desc">Welcome to Aura Paper. Discover our meticulously bound leather journals, fountain-friendly cotton sheets, and handcrafted writing instruments designed to inspire focus and mindfulness in a digital age.</p>
         <div class="hero-buttons">
-          <a href="products.html" class="btn btn-primary">Shop Supplies <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></a>
-          <a href="#bundles" class="btn btn-secondary">Bundle Deals</a>
+          <a href="products.html" class="btn btn-primary">Shop Collection <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></a>
+          <a href="services.html" class="btn btn-secondary">Bespoke Customization</a>
         </div>
       </div>
       <div class="hero-img-wrapper">
-        <img src="images/school_hero.png" alt="Bright School & Office Supplies Setup">
+        <img src="images/luxury_stationery_hero.png" alt="Premium Leather Journals and Fine Writing Tools Setup">
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Brands Section -->
+  <section class="popular-brands-section" style="background: var(--bg-surface); padding: 2.5rem 2rem; border-bottom: 1px solid var(--border);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+      <div style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase;">Our Partner Brands</div>
+      <div style="display: flex; align-items: center; gap: 3.5rem; flex-wrap: wrap; opacity: 0.8;">
+        <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--text-primary); letter-spacing: 0.05em;">MOLESKINE</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--text-primary); letter-spacing: 0.1em;">LAMY</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.3rem; color: var(--text-primary); text-transform: uppercase; font-style: italic; letter-spacing: 0.05em;">RHODIA</div>
+        <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--text-primary); letter-spacing: 0.02em;">LEUCHTTURM1917</div>
       </div>
     </div>
   </section>
@@ -381,24 +432,24 @@
   <!-- Features Grid -->
   <section class="features-section">
     <div class="section-header">
-      <h2>Engineered for Daily Excellence</h2>
-      <p>We supply top-grade classroom, studio, and workplace gear designed to make learning smooth and structured.</p>
+      <h2>Engineered for Creative Minds</h2>
+      <p>We source and craft fine materials to make writing, planning, and sketching a tactile pleasure.</p>
     </div>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-school"></i></div>
-        <h3>Curated School</h3>
-        <p>Pre-packaged classroom packs complete with safety items, rulers, notebook pads, and color supplies for students.</p>
+        <div class="feature-icon"><i class="fas fa-feather-alt"></i></div>
+        <h3>Fine Writing Instruments</h3>
+        <p>Hand-tuned gold and acrylic fountain pens, rich pigment calligraphic inks, and vintage writing seals.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-palette"></i></div>
-        <h3>Art-Grade Mediums</h3>
-        <p>Rich pigment watercolors, premium drawing pads, and hand-selected blending brushes for classrooms and studios.</p>
+        <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+        <h3>Artisan Leather Journals</h3>
+        <p>Vegetable-tanned leather journals hand-bound with traditional stitching frames and heavy lay-flat paper.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-folder-open"></i></div>
-        <h3>Workspace Structure</h3>
-        <p>Expandable index folders, sleek planners, desk protectors, and office binding clips to stay organized.</p>
+        <div class="feature-icon"><i class="fas fa-signature"></i></div>
+        <h3>Bespoke Customization</h3>
+        <p>Emboss your initials, engrave a custom brass wax seal, or co-brand custom notebook covers for special events.</p>
       </div>
     </div>
   </section>
@@ -407,29 +458,29 @@
   <section class="categories-section">
     <div class="categories-container">
       <div class="section-header">
-        <h2>Browse Supplies by Category</h2>
-        <p>Everything you need for school, office, and creative art studies, organized for quick browsing binding clips.</p>
+        <h2>Browse Our Curated Categories</h2>
+        <p>Everything you need for creative writing, studio art, and desk structure, selected for artisan quality.</p>
       </div>
       <div class="category-grid" style="grid-template-columns: repeat(3, 1fr);">
         <div class="category-card" onclick="window.location.href='products.html?cat=writing'">
-          <img src="images/writing_category.png" alt="Writing Supplies">
+          <img src="images/writing_category.png" alt="Fine Writing Instruments">
           <div class="category-overlay">
-            <h3 class="category-title">Writing Supplies</h3>
-            <span class="category-count">15 Items</span>
-          </div>
-        </div>
-        <div class="category-card" onclick="window.location.href='products.html?cat=art'">
-          <img src="images/art_category.png" alt="Art Supplies">
-          <div class="category-overlay">
-            <h3 class="category-title">Art Supplies</h3>
+            <h3 class="category-title">Writing Instruments</h3>
             <span class="category-count">12 Items</span>
           </div>
         </div>
-        <div class="category-card" onclick="window.location.href='products.html?cat=office'">
-          <img src="images/office_category.png" alt="Office Supplies">
+        <div class="category-card" onclick="window.location.href='products.html?cat=art'">
+          <img src="images/art_category.png" alt="Artisan Studio Mediums">
           <div class="category-overlay">
-            <h3 class="category-title">Office Supplies</h3>
+            <h3 class="category-title">Art & Wax Seals</h3>
             <span class="category-count">10 Items</span>
+          </div>
+        </div>
+        <div class="category-card" onclick="window.location.href='products.html?cat=office'">
+          <img src="images/office_category.png" alt="Executive Desk Accessories">
+          <div class="category-overlay">
+            <h3 class="category-title">Notebooks & Planners</h3>
+            <span class="category-count">14 Items</span>
           </div>
         </div>
       </div>
@@ -439,177 +490,172 @@
   <!-- Featured Products Section -->
   <section class="featured-section">
     <div class="section-header">
-      <h2>Best-Selling Stationery Essentials</h2>
-      <p>Highly requested customer favorites crafted for everyday classroom and professional utility.</p>
+      <h2>Featured Artisan Creations</h2>
+      <p>Customer favorites crafted with meticulous attention to paper grade, binding strength, and weight.</p>
     </div>
     <div class="product-grid">
       <!-- Product 1 -->
       <div class="product-card">
         <div class="product-img-wrapper">
-          <span class="product-badge">Hot Seller</span>
-          <img src="images/desk_organizer.png" alt="Pastel Daily Planner Organizer">
+          <span class="product-badge">Best Seller</span>
+          <img src="images/leather_journal.png" alt="Classic Tan Leather Journal">
         </div>
         <div class="product-info">
-          <span class="product-brand">Quill Office</span>
-          <a href="products.html" class="product-title">Executive Pastel Desk Planner & Organizer</a>
-          <span class="product-price">$18.50</span>
+          <span class="product-brand">Aura Signature</span>
+          <a href="products.html" class="product-title">Gold-Trim Classic Tan Leather Journal</a>
+          <span class="product-price">$45.00</span>
         </div>
       </div>
       <!-- Product 2 -->
       <div class="product-card">
         <div class="product-img-wrapper">
-          <img src="images/teal_inkwell.png" alt="Emerald Teal Inkwell">
+          <img src="images/fountain_pen.png" alt="Black and Gold Fountain Pen">
         </div>
         <div class="product-info">
-          <span class="product-brand">Quill Art</span>
-          <a href="products.html" class="product-title">Emerald Teal Shimmering Calligraphy Ink</a>
-          <span class="product-price">$14.00</span>
+          <span class="product-brand">Imperial Pens</span>
+          <a href="products.html" class="product-title">Luxury Black & 18K Gold Fountain Pen</a>
+          <span class="product-price">$120.00</span>
         </div>
       </div>
       <!-- Product 3 -->
       <div class="product-card">
         <div class="product-img-wrapper">
-          <img src="images/rose_gold_pen.png" alt="Rose Gold Pen">
+          <img src="images/wax_seal_kit.png" alt="Brass Wax Seal Kit">
         </div>
         <div class="product-info">
-          <span class="product-brand">Quill Writing</span>
-          <a href="products.html" class="product-title">Handcrafted Rose Gold Acrylic Fountain Pen</a>
-          <span class="product-price">$45.00</span>
+          <span class="product-brand">Monarch Craft</span>
+          <a href="products.html" class="product-title">Artisan Brass Wax Seal Melting Kit</a>
+          <span class="product-price">$38.00</span>
         </div>
       </div>
       <!-- Product 4 -->
       <div class="product-card">
         <div class="product-img-wrapper">
           <span class="product-badge">New</span>
-          <img src="images/vintage_letterbox.png" alt="Vintage Letterbox set">
+          <img src="images/writing_papers.png" alt="Cotton Writing Paper">
         </div>
         <div class="product-info">
-          <span class="product-brand">Quill Paper</span>
-          <a href="products.html" class="product-title">Vintage Gold-Lined Envelopes & Letter Set</a>
-          <span class="product-price">$22.00</span>
+          <span class="product-brand">Parchment Co.</span>
+          <a href="products.html" class="product-title">Deckle-Edge Linen Cotton Writing Paper</a>
+          <span class="product-price">$28.00</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Back-to-School Bundle Deals -->
-  <section class="featured-section" id="bundles" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 5rem 2rem;">
-    <div class="categories-container">
-      <div class="section-header">
-        <h2>Back-to-School Bundle Deals</h2>
-        <p>Save up to 25% with our pre-sorted student bundles packed with age-appropriate learning gear.</p>
+  <!-- Editorial Lookbook Section -->
+  <section class="masonry-section" id="lookbookGallery" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 5rem 2rem;">
+    <div style="text-align: center; margin-bottom: 3.5rem;">
+      <span style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 0.8rem;">Visual Inspiration</span>
+      <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--text-primary); margin: 0 0 1rem 0;">Aura Paper Editorial Lookbook</h2>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.6;">Tactile stories from our workshops, exploring heritage craftsmanship, slow living, and desktop setups.</p>
+    </div>
+    
+    <div class="masonry-grid">
+      <!-- Lookbook Item 1 -->
+      <div class="masonry-item">
+        <div class="masonry-img-wrapper" style="aspect-ratio: 4/5;">
+          <img src="images/fountain_pen.png" alt="The Art of Slow Writing">
+        </div>
+        <div class="masonry-content">
+          <span class="masonry-tag">Artisan Spotlight</span>
+          <h3>The Art of Slow Writing</h3>
+          <p>Explore the revival of classic cursive penmanship and learn why selecting premium cotton paper influences focus and cognitive clarity in a digital era.</p>
+          <a href="about.html" class="read-more-link">Read Story <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+        </div>
       </div>
-      <div class="product-grid" style="grid-template-columns: repeat(3, 1fr);">
-        <!-- Bundle 1 -->
-        <div class="product-card">
-          <div class="product-img-wrapper">
-            <span class="product-badge" style="background:#ff5722;">Save 20%</span>
-            <img src="images/primary_bundle.png" alt="Primary School Pack">
-          </div>
-          <div class="product-info">
-            <span class="product-brand">K-5 Elementary</span>
-            <a href="products.html" class="product-title">Primary School Start-Up Pack</a>
-            <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0; line-height:1.4;">Includes blue zipper pencil pouch, safety school scissors, box of 24 crayons, purple glue stick, ruler, and a wide-ruled composition book.</p>
-            <span class="product-price" style="color:#ff5722;">$24.99 <del style="font-size:0.85rem; color:var(--text-secondary); margin-left:0.4rem;">$32.00</del></span>
-          </div>
+      
+      <!-- Lookbook Item 2 -->
+      <div class="masonry-item">
+        <div class="masonry-img-wrapper" style="aspect-ratio: 4/5;">
+          <img src="images/leather_journal.png" alt="Vegetable-Tanned Heritage">
         </div>
-        <!-- Bundle 2 -->
-        <div class="product-card">
-          <div class="product-img-wrapper">
-            <span class="product-badge" style="background:#ff5722;">Best Seller</span>
-            <img src="images/writing_papers.png" alt="Art student package">
-          </div>
-          <div class="product-info">
-            <span class="product-brand">Grade 6-12 Studio</span>
-            <a href="products.html" class="product-title">Creative Calligraphy & Ink Set</a>
-            <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0; line-height:1.4;">Features ribbon-wrapped cotton writing sheets, calligraphy practice paper stack, wood nib pen, and an obsidian black carbon ink pot.</p>
-            <span class="product-price" style="color:#ff5722;">$48.00 <del style="font-size:0.85rem; color:var(--text-secondary); margin-left:0.4rem;">$60.00</del></span>
-          </div>
+        <div class="masonry-content">
+          <span class="masonry-tag">Behind the Craft</span>
+          <h3>Vegetable-Tanned Heritage</h3>
+          <p>A deep dive into the hand-stitching processes, organic vegetable extracts, and traditional tanning recipes used to forge our premium leather notebook covers.</p>
+          <a href="about.html" class="read-more-link">Explore Craft <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
         </div>
-        <!-- Bundle 3 -->
-        <div class="product-card">
-          <div class="product-img-wrapper">
-            <span class="product-badge" style="background:#ff5722;">Save 15%</span>
-            <img src="images/navy_journal.png" alt="Executive journaling kit">
-          </div>
-          <div class="product-info">
-            <span class="product-brand">College & Office</span>
-            <a href="products.html" class="product-title">Monogram Executive Journaling Set</a>
-            <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0; line-height:1.4;">Comes with gold-clasped navy leather journal notebook, rose gold gel writing pen, and a modular desk-pad storage card holder tray.</p>
-            <span class="product-price" style="color:#ff5722;">$55.00 <del style="font-size:0.85rem; color:var(--text-secondary); margin-left:0.4rem;">$65.00</del></span>
-          </div>
+      </div>
+      
+      <!-- Lookbook Item 3 -->
+      <div class="masonry-item">
+        <div class="masonry-img-wrapper" style="aspect-ratio: 4/5;">
+          <img src="images/desk_organizer.png" alt="The Organized Desk Aesthetic">
+        </div>
+        <div class="masonry-content">
+          <span class="masonry-tag">Inspiration</span>
+          <h3>The Organized Desk</h3>
+          <p>Practical design guides for curating a minimalist desktop setup. Maximize focus with modular wooden trays, leather planners, and luxury desk protective accessories.</p>
+          <a href="collections.html" class="read-more-link">View Gallery <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Bulk Pricing for Schools -->
-  <section class="featured-section" style="padding: 5rem 2rem;">
+  <!-- Eco-Friendly Supplies Section -->
+  <section class="featured-section" id="greenInitiativeSection" style="padding: 5rem 2rem; border-bottom: 1px solid var(--border);">
     <div class="hero-container" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
       <div style="text-align: left;">
-        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Educational Wholesale</span>
-        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">School District Bulk Purchasing</h2>
-        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">We partner with schools, teachers, and school districts to deliver high-volume orders of pencils, notebooks, binders, and art sets. Take advantage of our 35% district wholesale discount on orders of 20+ matching packs, with tax-exempt checkout and purchase order integration.</p>
-        <a href="bulk-pricing.html" class="btn btn-primary">Check Bulk Rates <i class="fas fa-calculator" style="margin-left:0.4rem;"></i></a>
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Sustainably Sourced</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Artisan Craft Built for the Future</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">We believe learning and self-expression shouldn't compromise the planet. Aura Paper is dedicated to organic and ethical crafting. Our notebooks use 100% recycled post-consumer cotton fibers, vegetable-tanned leathers, and non-toxic bookbinding adhesives to ensure that every creation lasts a lifetime and respects the earth.</p>
+        <a href="about.html" class="btn btn-primary">Our Eco Commitment</a>
       </div>
       <div class="hero-img-wrapper" style="border-radius: 16px;">
-        <img src="images/leather_journal.png" alt="Classroom Supplies Bulk Notebooks Pack" style="width: 100%; border-radius: 16px; display: block;">
+        <img src="images/vintage_letterbox.png" alt="Recycled Paper Notebooks and Eco Supplies" style="width: 100%; border-radius: 16px; display: block;">
       </div>
     </div>
   </section>
 
-  <!-- Store School Inquiry Contact Form -->
-  <section class="featured-section" style="background: var(--bg-surface); border-top: 1px solid var(--border); padding: 5rem 2rem;">
-    <div class="contact-form-card">
-      <h2>School Supply & Order Inquiries</h2>
-      <p style="text-align:center; color:var(--text-secondary); margin-bottom:2rem; font-size:0.95rem;">Send us your class list, district PO sheet, or specific classroom requirements. Our education sales team will respond with a custom quote.</p>
-      
-      <form class="form-grid" onsubmit="event.preventDefault(); alert('Inquiry sent successfully! Our school sales team will contact you within 24 hours.'); this.reset();">
-        <div class="form-group-row">
-          <div class="form-field">
-            <label for="schoolContactName">Contact Full Name</label>
-            <input type="text" id="schoolContactName" class="form-input" placeholder="e.g. Ms. Sarah Jenkins" required>
-          </div>
-          <div class="form-field">
-            <label for="schoolEmail">Email Address</label>
-            <input type="email" id="schoolEmail" class="form-input" placeholder="e.g. sjenkins@district.edu" required>
-          </div>
+  <!-- B2B Corporate Gifting Section -->
+  <section class="featured-section" style="background: var(--bg-surface); padding: 5rem 2rem;">
+    <div class="hero-container reverse" style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+      <div style="text-align: left;">
+        <span style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 1rem;">Bespoke & Wholesale</span>
+        <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-primary);">Corporate Gifting & Custom Monogramming</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; font-size: 1.05rem;">Offer your clients, partners, or team custom, branded stationery of unparalleled quality. We specialize in hot gold foil embossing, custom-stamped university and corporate shields, and bespoke presentation boxes. Take advantage of tiered pricing and digital design mockups.</p>
+        <div style="display: flex; gap: 1.2rem;">
+          <a href="bulk-pricing.html" class="btn btn-primary">Wholesale Pricing <i class="fas fa-calculator" style="margin-left:0.4rem;"></i></a>
+          <a href="services.html" class="btn btn-secondary">Request Custom Logo</a>
         </div>
-        <div class="form-group-row">
-          <div class="form-field">
-            <label for="schoolName">School or Organization Name</label>
-            <input type="text" id="schoolName" class="form-input" placeholder="e.g. Lincoln Elementary School" required>
-          </div>
-          <div class="form-field">
-            <label for="gradeLevel">Grade Level / Department</label>
-            <select id="gradeLevel" class="form-input" style="height: auto; cursor:pointer;">
-              <option value="k5">Primary School (K-5)</option>
-              <option value="68">Middle School (6-8)</option>
-              <option value="912">High School (9-12)</option>
-              <option value="college">Higher Education / College</option>
-              <option value="district">District Administration</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="supplyListFile">Upload Supply List or Purchase Order (Optional)</label>
-          <input type="file" id="supplyListFile" class="form-input" style="height: auto; font-size: 0.85rem;">
-        </div>
-        <div class="form-field">
-          <label for="schoolMessage">Details of your request</label>
-          <textarea id="schoolMessage" class="form-textarea" rows="5" placeholder="Specify items, quantities needed, custom packaging requests, or engraving logo details..." required></textarea>
-        </div>
-        <button type="submit" class="submit-btn" style="margin-top: 1rem;"><i class="fas fa-paper-plane" style="margin-right:0.4rem;"></i> Send Inquiry Quote</button>
-      </form>
+      </div>
+      <div class="hero-img-wrapper" style="border-radius: 16px;">
+        <img src="images/corporate_branding.png" alt="Handcrafted Custom Embossed Corporate Journals" style="width: 100%; border-radius: 16px; display: block;">
+      </div>
     </div>
   </section>
 
-  <!-- Promo Banner -->
-  <section class="promo-banner">
-    <div class="promo-container">
-      <h2 class="promo-title">Corporate Gifts & Bespoke Designs</h2>
-      <p class="promo-desc">Provide your clients and team with custom logo-embossed journals and personalized stationery kits. We offer tiered bulk pricing for corporate orders, events, and weddings.</p>
-      <a href="bulk-pricing.html" class="btn btn-primary">Inquire About Bulk Pricing <i class="fas fa-calculator" style="margin-left:0.4rem;"></i></a>
+  <!-- Prominent Seasonal Offer Banner with Countdown -->
+  <section class="promo-banner" style="background: radial-gradient(circle at 10% 90%, rgba(226, 183, 71, 0.12) 0%, transparent 60%), hsl(210, 35%, 11%); padding: 5rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #fff; text-align: center;">
+    <div class="promo-container" style="max-width: 900px; margin: 0 auto;">
+      <span style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.85rem; font-weight: 600; color: #e2b747; display: block; margin-bottom: 1rem;">Limited-Time Privilege</span>
+      <h2 style="font-family:'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; margin-bottom: 1rem; color: #ffffff;">The Autumn Calligraphy Curation</h2>
+      <p style="color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto 2.5rem auto; font-size: 1.05rem; line-height: 1.6;">
+        Receive a complimentary custom brass monogram stamp and premium gift packaging on all orders exceeding $75. Use code <strong style="color: #e2b747;">AURA75</strong> at checkout.
+      </p>
+      
+      <!-- Live Countdown Timer -->
+      <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 3rem;">
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; min-width: 75px; padding: 1rem 0.5rem; text-align: center;">
+          <span id="bannerDays" style="font-size: 1.8rem; font-weight: 700; display: block; color: #e2b747;">02</span>
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6);">Days</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; min-width: 75px; padding: 1rem 0.5rem; text-align: center;">
+          <span id="bannerHours" style="font-size: 1.8rem; font-weight: 700; display: block; color: #e2b747;">14</span>
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6);">Hours</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; min-width: 75px; padding: 1rem 0.5rem; text-align: center;">
+          <span id="bannerMins" style="font-size: 1.8rem; font-weight: 700; display: block; color: #e2b747;">38</span>
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6);">Mins</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; min-width: 75px; padding: 1rem 0.5rem; text-align: center;">
+          <span id="bannerSecs" style="font-size: 1.8rem; font-weight: 700; display: block; color: #e2b747;">55</span>
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6);">Secs</span>
+        </div>
+      </div>
+      
+      <a href="products.html" class="btn" style="padding: 0.8rem 2.2rem; border-radius: 30px; background: #e2b747; border: 1px solid #e2b747; color: #10151d; font-weight: 700; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem;"><i class="fas fa-shopping-bag"></i> Claim Privilege Offer</a>
     </div>
   </section>
 
@@ -620,8 +666,8 @@
         <!-- Col 1: Brand -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-            <span class="logo-text">Quill</span>
+            <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+            <span class="logo-text">Aura Paper</span>
           </a>
           <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
           <div class="social-links">
@@ -634,10 +680,11 @@
         <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Explore</h4>
-          <ul class="footer-links">
+                                                  <ul class="footer-links">
             <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
             <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
             <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Artisan Gallery</a></li>
             <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
             <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
           </ul>
@@ -692,14 +739,12 @@
     </div>
   </footer>
 
-  <!-- Interactivity Scripts -->
+      <!-- Interactivity Scripts -->
   <script>
     (function() {
       // DOM Elements
       const hamburger = document.getElementById('hamburgerBtn');
       const navMenu = document.getElementById('navMenu');
-      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
-      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       const darkModeToggle = document.getElementById('darkModeToggle');
       const rtlToggleBtn = document.getElementById('rtlToggleBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
@@ -721,7 +766,6 @@
         hamburger.addEventListener('click', (e) => {
           e.stopPropagation();
           navMenu.classList.toggle('active');
-          // Rotate hamburger icon slightly for aesthetic feedback
           const icon = hamburger.querySelector('i');
           if (navMenu.classList.contains('active')) {
             icon.className = 'fas fa-times';
@@ -738,13 +782,19 @@
         if (window.innerWidth <= 1024 && navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
           navMenu.classList.remove('active');
           hamburger.querySelector('i').className = 'fas fa-bars';
+          document.body.classList.remove('nav-open');
         }
       });
 
-      // Home Dropdown for mobile screens (clicks instead of hover)
+      // Home Dropdown click handler for mobile screens
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       if (homeDropdownToggle && homeDropdownMenu) {
         homeDropdownToggle.addEventListener('click', (e) => {
-          if (window.innerWidth <= 1024) {
+          const hamburgerEl = document.getElementById('hamburgerBtn');
+          const isMobile = hamburgerEl && window.getComputedStyle(hamburgerEl).display !== 'none';
+          
+          if (isMobile) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = homeDropdownMenu.classList.toggle('show');
@@ -816,23 +866,16 @@
       const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
       document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === 'index.html' && href === '#'))) {
-          // If home, handle specific states
-          if (href === '#') {
-            // Keep home highlighted if on home1 or home2
-            if (currentPath === 'index.html' || currentPath === 'home2.html') {
-              link.classList.add('active');
-            }
-          } else {
-            link.classList.add('active');
-          }
-          const parentLi = link.closest('li');
-          if (parentLi) {
-            const toggle = parentLi.querySelector('.dropdown-toggle');
-            if (toggle) toggle.classList.add('active');
-          }
+        if (href && href === currentPath) {
+          link.classList.add('active');
         }
       });
+      
+      // If active page is index.html or home2.html, highlight the parent dropdown toggle
+      if (currentPath === 'index.html' || currentPath === 'home2.html') {
+        const homeToggle = document.getElementById('homeDropdownToggle');
+        if (homeToggle) homeToggle.classList.add('active');
+      }
       
     })();
   </script>

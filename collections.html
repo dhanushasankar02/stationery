@@ -84,22 +84,26 @@
     .collection-row {
       display: grid;
       grid-template-columns: 0.8fr 1.2fr;
+      grid-template-areas: "img info";
       gap: 4rem;
       align-items: center;
     }
     
-    .collection-row.reverse > .collection-info {
-      order: 1;
-    }
-    .collection-row.reverse > .collection-image {
-      order: 2;
+    .collection-row.reverse {
+      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-areas: "info img";
     }
     
     .collection-image {
+      grid-area: img;
       border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       position: relative;
+    }
+    
+    .collection-info {
+      grid-area: info;
     }
     .collection-image img {
       width: 100%;
@@ -146,18 +150,13 @@
     @media (max-width: 768px) {
       .collection-row, .collection-row.reverse, .collections-hero-container {
         grid-template-columns: 1fr;
+        grid-template-areas: "img" "info";
         gap: 2.5rem;
       }
       .collections-hero-text {
         order: 1;
       }
       .collections-hero-image {
-        order: 2;
-      }
-      .collection-row.reverse > .collection-image {
-        order: 1;
-      }
-      .collection-row.reverse > .collection-info {
         order: 2;
       }
       .collections-hero h1 {
@@ -467,12 +466,12 @@
 </head>
 <body>
 
-  <!-- Header Sticky Navbar -->
+          <!-- Header Sticky Navbar -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-container">
       <a href="index.html" class="logo" id="logoLink">
-        <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-        <span class="logo-text">Quill</span>
+        <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+        <span class="logo-text">Aura Paper</span>
       </a>
       
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
@@ -486,8 +485,8 @@
               Home <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
             </a>
             <div class="dropdown-menu" id="homeDropdownMenu">
-              <a href="index.html" class="dropdown-link">Home 1 (Classic)</a>
-              <a href="home2.html" class="dropdown-link">Home 2 (Editorial)</a>
+              <a href="index.html" class="dropdown-link">Home 1</a>
+              <a href="home2.html" class="dropdown-link">Home 2</a>
             </div>
           </li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -501,11 +500,10 @@
         </ul>
         
         <div class="action-buttons">
-          
           <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
           <button class="icon-btn" id="rtlToggleBtn" aria-label="Toggle Layout Direction" title="Toggle Layout Direction">
-        <i class="fas fa-exchange-alt"></i>
-      </button>
+            <i class="fas fa-exchange-alt"></i>
+          </button>
           <a href="login.html" class="btn-outline" id="loginBtn"><i class="far fa-user"></i> Login</a>
         </div>
       </div>
@@ -813,8 +811,8 @@
         <!-- Col 1: Brand -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <img src="images/favicon.svg" alt="Quill" style="width:36px; height:36px;">
-            <span class="logo-text">Quill</span>
+            <img src="images/favicon.svg" alt="Aura Paper" style="width:36px; height:36px;">
+            <span class="logo-text">Aura Paper</span>
           </a>
           <p class="footer-description">Creating premium stationery tools that preserve the art of writing, planning, and sketching. Handmade with materials built to last a lifetime.</p>
           <div class="social-links">
@@ -827,10 +825,11 @@
         <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Explore</h4>
-          <ul class="footer-links">
+                                                  <ul class="footer-links">
             <li><a href="about.html"><i class="fas fa-chevron-right"></i> Our Story</a></li>
             <li><a href="products.html"><i class="fas fa-chevron-right"></i> Browse Products</a></li>
             <li><a href="collections.html"><i class="fas fa-chevron-right"></i> Lookbook Collections</a></li>
+            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Artisan Gallery</a></li>
             <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Featured Brands</a></li>
             <li><a href="bulk-pricing.html"><i class="fas fa-chevron-right"></i> Corporate Orders</a></li>
           </ul>
@@ -885,14 +884,12 @@
     </div>
   </footer>
 
-  <!-- Interactivity Scripts -->
+      <!-- Interactivity Scripts -->
   <script>
     (function() {
       // DOM Elements
       const hamburger = document.getElementById('hamburgerBtn');
       const navMenu = document.getElementById('navMenu');
-      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
-      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       const darkModeToggle = document.getElementById('darkModeToggle');
       const rtlToggleBtn = document.getElementById('rtlToggleBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
@@ -934,10 +931,15 @@
         }
       });
 
-      // Home Dropdown for mobile screens (clicks instead of hover)
+      // Home Dropdown click handler for mobile screens
+      const homeDropdownToggle = document.getElementById('homeDropdownToggle');
+      const homeDropdownMenu = document.getElementById('homeDropdownMenu');
       if (homeDropdownToggle && homeDropdownMenu) {
         homeDropdownToggle.addEventListener('click', (e) => {
-          if (window.innerWidth <= 1024) {
+          const hamburgerEl = document.getElementById('hamburgerBtn');
+          const isMobile = hamburgerEl && window.getComputedStyle(hamburgerEl).display !== 'none';
+          
+          if (isMobile) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = homeDropdownMenu.classList.toggle('show');
@@ -1009,59 +1011,17 @@
       const currentPath = decodeURIComponent(window.location.pathname.split('/').pop()) || 'index.html';
       document.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === 'collections.html' && href === 'collections.html'))) {
+        if (href && href === currentPath) {
           link.classList.add('active');
-          const parentLi = link.closest('li');
-          if (parentLi) {
-            const toggle = parentLi.querySelector('.dropdown-toggle');
-            if (toggle) toggle.classList.add('active');
-          }
         }
       });
       
-      // Seasonal Tabs Carousel
-      const seasonalTabs = document.querySelectorAll('.seasonal-tab-btn');
-      const seasonalSlides = document.querySelectorAll('.seasonal-slide');
+      // If active page is index.html or home2.html, highlight the parent dropdown toggle
+      if (currentPath === 'index.html' || currentPath === 'home2.html') {
+        const homeToggle = document.getElementById('homeDropdownToggle');
+        if (homeToggle) homeToggle.classList.add('active');
+      }
       
-      seasonalTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          seasonalTabs.forEach(t => t.classList.remove('active'));
-          seasonalSlides.forEach(s => s.classList.remove('active'));
-          
-          tab.classList.add('active');
-          const target = tab.dataset.target;
-          document.getElementById(target).classList.add('active');
-        });
-      });
-
-      // Aesthetic Matcher
-      const matcherCards = document.querySelectorAll('.matcher-card');
-      const matcherResults = document.querySelectorAll('.matcher-result');
-      
-      matcherCards.forEach(card => {
-        card.addEventListener('click', () => {
-          matcherCards.forEach(c => c.classList.remove('active'));
-          matcherResults.forEach(r => r.classList.remove('active'));
-          
-          card.classList.add('active');
-          const matchVal = card.dataset.match;
-          document.getElementById(`res_${matchVal}`).classList.add('active');
-        });
-      });
-
-      // Collections FAQ Accordion
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        question.addEventListener('click', () => {
-          const isActive = item.classList.contains('active');
-          faqItems.forEach(i => i.classList.remove('active'));
-          if (!isActive) {
-            item.classList.add('active');
-          }
-        });
-      });
-
     })();
   </script>
 </body>
