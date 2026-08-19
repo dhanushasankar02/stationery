@@ -148,18 +148,21 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
+      align-items: stretch;
     }
     .info-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2.5rem;
+      padding: 2.5rem 1.5rem;
       box-shadow: var(--shadow-sm);
       text-align: center;
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-start;
+      height: 100%;
     }
     .info-card:hover {
       transform: translateY(-5px);
@@ -178,6 +181,7 @@
       font-size: 1.5rem;
       margin-bottom: 1.5rem;
       transition: transform 0.3s ease;
+      flex-shrink: 0;
     }
     .info-card:hover .info-card-icon {
       transform: rotate(-8deg) scale(1.05);
@@ -187,6 +191,16 @@
       font-family: 'Playfair Display', serif;
       margin-bottom: 1rem;
       font-weight: 600;
+      min-height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0.25rem 0;
     }
     .info-card p, .info-card a {
       font-size: 0.95rem;
@@ -532,8 +546,8 @@
             <i class="fas fa-store"></i>
           </div>
           <h3>Flagship Showroom</h3>
-          <p>120 Penmanship Way, Suite 400<br>Paper Valley, NY 10012</p>
-          <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--accent);"></p>
+          <p>120 Penmanship Way, Suite 400</p>
+          <p>Paper Valley, NY 10012</p>
         </div>
         <!-- Card 2: Phone -->
         <div class="info-card">
@@ -542,7 +556,7 @@
           </div>
           <h3>Telephone Support</h3>
           <p><a href="tel:+18005550190">+1 (800) 555-0190</a> (Toll-Free)</p>
-          <p style="font-size:0.85rem; margin-top:0.3rem;">Mon - Fri: 9:00 AM - 6:00 PM EST</p>
+          <p>Mon - Fri: 9:00 AM - 6:00 PM EST</p>
         </div>
         <!-- Card 3: Email -->
         <div class="info-card">
